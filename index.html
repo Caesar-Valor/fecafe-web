@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fec@fe · Panadería artesanal y café en La Vega</title>
+  <meta name="description" content="Fec@fe, panadería artesanal y café en La Vega, República Dominicana. Todo hecho desde cero, con fe, desde 2007. Mira el menú y haz tu pedido por WhatsApp.">
+  <meta name="theme-color" content="#2A1A11">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_DO">
+  <meta property="og:site_name" content="Fec@fe">
+  <meta property="og:title" content="Fec@fe · Panadería artesanal y café en La Vega">
+  <meta property="og:description" content="Bocado a bocado, taza a taza: todo hecho desde cero, con fe, desde 2007. Mira el menú y pide por WhatsApp.">
+  <meta property="og:image" content="img/fecafe.webp">
+  <meta property="og:image:width" content="851">
+  <meta property="og:image:height" content="849">
+  <meta property="og:image:alt" content="La terraza de Fec@fe al atardecer, con bombillos encendidos y el letrero de la cafetería">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232A1A11'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23E4A548'%3E@%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/fecafe.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="saltar" href="#menu">Saltar al menú</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="logo" aria-label="Fec@fe, ir al inicio">fec<span>@</span>fe</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#casa">Nuestra casa</a></li>
+        <li><a href="#horno">Del horno</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#visita">Visítanos</a></li>
+      </ul>
+    </nav>
+    <a href="#menu" class="btn btn-ambar btn-sm">Pedir ahora</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio" aria-labelledby="t-hero">
+    <div class="wrap hero-in">
+      <div class="hero-texto">
+        <p class="estado aparece" id="estado" style="--i:0"><i aria-hidden="true"></i><span>Consultando el horario…</span></p>
+        <h1 id="t-hero" class="logo-grande">
+          <span class="sr-only">Fec@fe</span>
+          <span aria-hidden="true" id="logo-letras">fec<span class="arroba">@</span>fe</span>
+        </h1>
+        <p class="hero-lema aparece" style="--i:1">Panadería artesanal y café en La Vega. Todo hecho desde cero, con fe, desde 2007.</p>
+        <div class="acciones aparece" style="--i:2">
+          <a href="#menu" class="btn btn-ambar">Ver el menú y pedir</a>
+          <a href="#visita" class="btn btn-borde">Cómo llegar</a>
+        </div>
+      </div>
+
+      <figure class="hero-foto">
+        <img src="img/fecafe.webp" width="851" height="849" fetchpriority="high" data-parallax="0.08"
+             alt="La terraza de Fec@fe al atardecer: bombillos encendidos bajo la pérgola, helechos, hierbas altas y el letrero redondo de la cafetería">
+        <svg class="guirnalda" id="guirnalda" viewBox="0 0 400 96" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="brillo">
+              <stop offset="0" stop-color="#FFD58A" stop-opacity=".95"/>
+              <stop offset=".45" stop-color="#E4A548" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#E4A548" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path id="cable" d="M-6 6 Q 96 78 202 26 Q 300 80 406 10" fill="none" stroke="#1A100A" stroke-opacity=".75" stroke-width="1.4"/>
+          <g id="bombillos"></g>
+        </svg>
+        <figcaption>Nuestra terraza en la Av. García Godoy</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ NUESTRA CASA ============ -->
+  <section class="casa kraft" id="casa" aria-labelledby="t-casa">
+    <div class="wrap casa-in">
+      <figure class="casa-foto revela">
+        <div class="arco">
+          <img src="img/cafefecafe.webp" width="681" height="841" loading="lazy" data-parallax="0.06"
+               alt="Latte con arte en forma de corazón junto a rebanadas de pan de calabaza con arándanos y muffins con streusel, sobre una mesa de madera">
+        </div>
+        <svg class="vapor" viewBox="0 0 60 90" aria-hidden="true" focusable="false">
+          <path d="M18 86 C 10 70, 26 60, 18 44 S 24 18, 16 4"/>
+          <path d="M30 86 C 22 68, 38 58, 30 42 S 36 16, 28 2"/>
+          <path d="M42 86 C 34 70, 50 60, 42 44 S 48 18, 40 4"/>
+        </svg>
+      </figure>
+
+      <div class="casa-texto revela">
+        <h2 id="t-casa">Una casa donde el café se toma sin prisa</h2>
+        <p>Aquí nada sale de una caja. La masa se trabaja cada mañana, el pan se hornea en casa y el café se sirve como se lo servirías a alguien que quieres.</p>
+        <p>Desde 2007, Fec@fe ha sido la mesa de siempre para muchas familias de La Vega: la del desayuno antes del trabajo, la de la tarde con los amigos, la de celebrar lo pequeño. Bocado a bocado, taza a taza, lo que se prueba es cariño que ha perdurado con fe.</p>
+        <p class="firma">Pasa, estás en casa.</p>
+        <dl class="datos">
+          <div><dt>2007</dt><dd>abriendo puertas</dd></div>
+          <div><dt>Desde cero</dt><dd>cada receta</dd></div>
+          <div><dt>La Vega</dt><dd>de aquí, para aquí</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CROISSANT ============ -->
+  <section class="croissant oscuro" aria-labelledby="t-croissant">
+    <div class="wrap croissant-in">
+      <figure class="croissant-foto revela">
+        <img src="img/croasanfecafe.webp" width="831" height="855" loading="lazy"
+             alt="Croissant de Fec@fe cortado por la mitad, mostrando sus capas y su miga abierta, con las palabras tierno, amor y cuidado">
+      </figure>
+      <div class="croissant-texto">
+        <h2 id="t-croissant" class="revela">La firma de la casa: nuestro croissant</h2>
+        <p class="lead revela">Si lo cortas por la mitad, se nota. Cada capa lleva su tiempo y no hay atajos.</p>
+        <ul class="puntos">
+          <li class="revela" style="--i:0"><strong>Tierno</strong><p>Por dentro suave, con esa miga abierta que solo da una masa bien laminada.</p></li>
+          <li class="revela" style="--i:1"><strong>Amor</strong><p>Se hace a mano, en tandas pequeñas, por gente que disfruta hacerlo.</p></li>
+          <li class="revela" style="--i:2"><strong>Cuidado</strong><p>Dorado justo, crujiente por fuera. Si no sale perfecto, no sale a la vitrina.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEL HORNO ============ -->
+  <section class="horno kraft" id="horno" aria-labelledby="t-horno">
+    <div class="wrap">
+      <div class="horno-cabeza revela">
+        <div>
+          <h2 id="t-horno">Recién salido del horno</h2>
+          <p class="lead">La vitrina cambia cada día según lo que sale del horno. Escríbenos y te decimos qué hay hoy.</p>
+        </div>
+        <a class="btn btn-verde" id="btn-vitrina" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+          ¿Qué hay hoy en vitrina?
+        </a>
+      </div>
+
+      <div class="horno-grid">
+        <figure class="pieza pieza-alta revela">
+          <div class="pieza-foto">
+            <img src="img/galletasfecafe.webp" width="840" height="804" loading="lazy"
+                 alt="Bandeja con cuatro galletas gruesas sobre papel con el logo de Fec@fe: red velvet, s'mores con malvavisco, chispas con Oreo y doble chocolate">
+          </div>
+          <figcaption><b>Galletas gorditas</b><span>Red velvet, s'mores, Oreo y doble chocolate. Grandes, blanditas por dentro.</span></figcaption>
+        </figure>
+        <figure class="pieza revela">
+          <div class="pieza-foto">
+            <img src="img/postrefecafe.webp" width="854" height="850" loading="lazy"
+                 alt="Danesas de hojaldre doradas con fresas y arándanos glaseados">
+          </div>
+          <figcaption><b>Danesas de frutos rojos</b><span>Hojaldre de mantequilla con fresas y arándanos.</span></figcaption>
+        </figure>
+        <figure class="pieza revela">
+          <div class="pieza-foto">
+            <img src="img/cafefecafe.webp" width="681" height="841" loading="lazy" class="recorte-pan"
+                 alt="Rebanadas de pan de calabaza con arándanos y muffins con streusel en un plato blanco">
+          </div>
+          <figcaption><b>Pan de calabaza</b><span>Con arándanos, húmedo y especiado. Uno de nuestros panes de temporada.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENÚ ============ -->
+  <section class="menu" id="menu" aria-labelledby="t-menu">
+    <div class="wrap">
+      <div class="menu-cabeza revela">
+        <h2 id="t-menu">El menú</h2>
+        <p class="lead">Elige lo que te provoca, arma tu pedido aquí y nos llega completo por WhatsApp. Sin audios y sin dictar nada.</p>
+        <label class="buscador">
+          <span class="sr-only">Buscar en el menú</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="buscar" placeholder="Busca un latte, un wrap, fresa…" autocomplete="off" enterkeyhint="search">
+        </label>
+      </div>
+    </div>
+
+    <div class="menu-barra">
+      <div class="wrap">
+        <div class="chips" role="group" aria-label="Categorías del menú" id="chips"></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="carta" class="carta" aria-live="polite"></div>
+      <p class="nota-itbis">Precios en pesos dominicanos (RD$), ITBIS incluido. Las frutas marcadas como de temporada dependen de la disponibilidad.</p>
+    </div>
+  </section>
+
+  <!-- ============ VISÍTANOS ============ -->
+  <section class="visita kraft" id="visita" aria-labelledby="t-visita">
+    <div class="wrap visita-in">
+      <div class="revela">
+        <h2 id="t-visita">Ven a vernos</h2>
+        <p class="lead">Terraza con plantas, bombillos y buena conversación. También llevamos a domicilio.</p>
+        <table class="horario">
+          <caption class="sr-only">Horario de Fec@fe</caption>
+          <tbody id="horario"></tbody>
+        </table>
+      </div>
+      <div class="tarjeta-dir oscuro revela">
+        <div>
+          <p class="tarjeta-etiqueta">Dónde estamos</p>
+          <address>Av. García Godoy,<br>Concepción de La Vega,<br>República Dominicana</address>
+        </div>
+        <div class="acciones">
+          <a class="btn btn-ambar" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fecafe%2C%20Av.%20Garc%C3%ADa%20Godoy%2C%20La%20Vega" target="_blank" rel="noopener">Cómo llegar con Google Maps</a>
+          <a class="btn btn-borde" href="tel:+18092423614">Llamar al 809-242-3614</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie oscuro">
+  <div class="wrap pie-in">
+    <div>
+      <a href="#inicio" class="logo" aria-label="Fec@fe, volver al inicio">fec<span>@</span>fe</a>
+      <p>Scratch artisan bakery café. Bocado a bocado, taza a taza, hecho con amor en La Vega desde 2007.</p>
+    </div>
+    <nav aria-label="Redes sociales" class="redes">
+      <a href="https://www.instagram.com/fecafecoffee/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/1590225291128895" target="_blank" rel="noopener">Facebook</a>
+      <a href="#" id="wa-pie" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Barra fija del pedido -->
+<div class="barra" id="barra">
+  <button type="button" id="abrir-pedido" aria-haspopup="dialog">
+    <span class="cuenta" id="cuenta">0</span>
+    <span>Ver mi pedido</span>
+    <span class="barra-total" id="barra-total">RD$ 0</span>
+  </button>
+</div>
+
+<!-- Diálogo: opciones del producto -->
+<dialog id="dlg-opciones" aria-labelledby="op-titulo">
+  <form method="dialog" class="dlg" id="form-opciones">
+    <div class="dlg-cabeza">
+      <h3 id="op-titulo" tabindex="-1" autofocus>Opciones</h3>
+      <button class="cerrar" value="cancel" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-cuerpo" id="op-cuerpo"></div>
+    <div class="dlg-pie">
+      <button type="button" class="btn btn-verde" id="op-agregar">Agregar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Diálogo: tu pedido -->
+<dialog id="dlg-pedido" aria-labelledby="pd-titulo">
+  <form method="dialog" class="dlg" id="form-pedido" novalidate>
+    <div class="dlg-cabeza">
+      <h3 id="pd-titulo" tabindex="-1" autofocus>Tu pedido</h3>
+      <button class="cerrar" value="cancel" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="pd-armar" class="dlg-grupo">
+      <div class="dlg-cuerpo">
+        <div id="lineas" class="lineas"></div>
+        <fieldset>
+          <legend>¿Cómo lo quieres?</legend>
+          <div class="segmento">
+            <label class="opcion"><input type="radio" name="entrega" value="Para recoger" checked><span>Para recoger</span></label>
+            <label class="opcion"><input type="radio" name="entrega" value="A domicilio"><span>A domicilio</span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" autocomplete="name" aria-describedby="err-nombre">
+          <p class="error" id="err-nombre" hidden></p>
+        </div>
+        <div class="campo" id="campo-dir" hidden>
+          <label for="f-dir">Dirección de entrega</label>
+          <input id="f-dir" name="direccion" autocomplete="street-address" placeholder="Calle, número, sector y una referencia" aria-describedby="err-dir">
+          <p class="error" id="err-dir" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="f-nota">Nota para la cocina <span class="opcional">(opcional)</span></label>
+          <textarea id="f-nota" name="nota" rows="2" placeholder="Sin cebolla, poca azúcar…"></textarea>
+        </div>
+      </div>
+      <div class="dlg-pie">
+        <div class="total-fila"><span>Total</span><span id="pd-total">RD$ 0</span></div>
+        <button type="button" class="btn btn-verde" id="enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+          Enviar pedido por WhatsApp
+        </button>
+        <p class="aviso">Se abre WhatsApp con tu pedido ya escrito. Solo tienes que tocar enviar.</p>
+      </div>
+    </div>
+
+    <div id="pd-listo" class="dlg-grupo" hidden>
+      <div class="dlg-cuerpo listo">
+        <p class="listo-titulo">¡Gracias! Tu pedido va en camino a WhatsApp.</p>
+        <p>Si WhatsApp no se abrió, toca el botón de abajo. Te confirmamos por ahí el tiempo de preparación.</p>
+        <a class="btn btn-borde-oscuro" id="reabrir-wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
+      </div>
+      <div class="dlg-pie">
+        <button type="button" class="btn btn-verde" id="vaciar">Vaciar pedido</button>
+        <button type="button" class="btn btn-texto" id="volver">Volver a mi pedido</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<script src="js/menu-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
