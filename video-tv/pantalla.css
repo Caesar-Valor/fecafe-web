@@ -1,0 +1,64 @@
+/* Fec@fe · panel de texto de una pantalla del video del menú (1200×1080; la foto va aparte, a la derecha).
+   Letras de la web: Playfair Display (MENÚ, títulos, Fecafe) y Karla (nombres, precios, descripciones).
+   Tamaños pensados para una TV de 50–55" vista a unos 3 m: nombres 42, precios 58, descripciones 30 como mínimo. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 1080px; overflow: hidden; }
+body { background: #FAF9F3; color: #2B2724; -webkit-font-smoothing: antialiased; font-family: 'Karla', sans-serif; }
+ul { list-style: none; }
+
+.panel { width: 1200px; height: 1080px; display: flex; flex-direction: column; padding: 40px 60px 40px 70px; }
+
+/* Cabecera */
+.cab { position: relative; }
+
+h1 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 118px; line-height: .9; padding-top: 6px; letter-spacing: .01em; text-transform: uppercase; }
+.aviso { position: absolute; right: 0; top: 34px; font-weight: 600; font-size: 24px; letter-spacing: .1em; text-transform: uppercase; color: #5A544F; }
+.sec-tit {
+  display: flex; align-items: center; gap: 30px;
+  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 66px; line-height: 1.05;
+  white-space: nowrap;
+}
+.sec-tit .raya { flex: 1; height: 2px; background: #8C857E; margin-top: 14px; }
+.cab .sec-tit { margin-top: 8px; }
+
+/* Productos */
+.cuerpo { flex: 1; display: flex; flex-direction: column; padding: 22px 0 18px; min-height: 0; }
+.sec { display: flex; flex-direction: column; }
+.sec:only-child { flex: 1; }
+.sec:only-child .items { flex: 1; justify-content: space-evenly; }
+.sec + .sec { margin-top: 26px; }
+.sec-tit + .items { margin-top: 10px; }
+.items { display: flex; flex-direction: column; gap: 20px; }
+.fila { display: flex; align-items: baseline; gap: 16px; }
+.n { font-weight: 700; font-size: 42px; line-height: 1.05; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.puntos { flex: 1; border-bottom: 3px dotted #BDB6AE; transform: translateY(-6px); min-width: 40px; }
+.p { font-weight: 700; font-size: 58px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: .01em; white-space: nowrap; }
+.d { font-size: 30px; line-height: 1.2; margin-top: 4px; color: #4F4843; max-width: 900px; }
+
+/* Listas sin descripción (frappés y bakery) */
+.es-lista .n { font-size: 38px; }
+.es-lista .p { font-size: 50px; }
+.es-lista .cuerpo { padding-bottom: var(--hueco, 30px); }
+
+/* Pie */
+.pie-marca { display: flex; align-items: center; gap: 24px; }
+.fecafe { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: 46px; line-height: 1; }
+.pie-marca .raya { flex: 1; height: 2px; background: #8C857E; margin-top: 10px; }
+.lema { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.lema svg { width: 32px; height: 32px; fill: #2B2724; }
+.pie-sub { font-weight: 500; font-size: 18px; letter-spacing: .22em; text-transform: uppercase; margin-top: 8px; color: #5A544F; }
+
+/* Fajitas + hamburguesas: dos secciones con su título */
+.menu-solo .cuerpo { padding-top: 10px; }
+.menu-solo .sec-tit { font-size: 60px; }
+.menu-solo .sec + .sec { margin-top: 16px; }
+.menu-solo .items { gap: 14px; }
+
+/* Pantallas con mucho texto (ensaladas, fajitas + hamburguesas): título y espacios más compactos,
+   para que el último producto no quede pegado al pie */
+.pie { margin-top: 18px; }
+.apretada .cab .sec-tit, .apretada .sec-tit { font-size: 56px; }
+.apretada .cuerpo { padding-top: 12px; padding-bottom: 6px; }
+.apretada .d { line-height: 1.15; }
+.apretada.menu-solo .items { gap: 10px; }
+.apretada.menu-solo .sec + .sec { margin-top: 12px; }

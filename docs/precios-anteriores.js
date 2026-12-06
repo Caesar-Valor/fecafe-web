@@ -1,3 +1,6 @@
+/* Fec@fe: precios del demo ANTES del 5/12/2026 (copia de js/menu-data.js del commit d3a48ba).
+   Solo para consulta: la web NO carga este archivo. Los precios nuevos están en public/js/menu-data.js
+   y la comparación en docs/cambios-de-precio.md. */
 /* Fec@fe: datos del menú.
    Precios en RD$, ITBIS incluido.
    - p: precio fijo
@@ -25,7 +28,7 @@
     return lista.map(function (x) { return { n: x[0], p: x[1], extras: extras }; });
   }
 
-  window.FECAFE_MENU = [
+  window.FECAFE_MENU_ANTERIOR = [
     {
       id: 'calientes',
       nombre: 'Café y calientes',

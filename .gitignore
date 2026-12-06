@@ -1,0 +1,4 @@
+# Archivos originales que la web no usa (fotos en PNG, versión vieja de un solo archivo)
+originales/
+video-tv/salida/
+video-tv/*.mp4

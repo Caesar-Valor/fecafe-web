@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menú · Fec@fe, panadería artesanal y café en La Vega</title>
+<meta name="description" content="El menú de Fec@fe, panadería artesanal y café en La Vega: café, frappés, smoothies, brunch, croissants, sandwiches, cheesecake vasco y más. Haz tu pedido por WhatsApp.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_DO">
+<meta property="og:site_name" content="Fec@fe">
+<meta property="og:title" content="Menú · Fec@fe, panadería artesanal y café en La Vega">
+<meta property="og:description" content="Bocado a bocado, taza a taza: todo hecho desde cero, con fe, desde 2007. Mira el menú y pide por WhatsApp.">
+<meta property="og:image" content="img/fecafe.webp">
+<meta property="og:image:width" content="851">
+<meta property="og:image:height" content="849">
+<meta property="og:image:alt" content="La terraza de Fec@fe al atardecer, con bombillos encendidos y el letrero de la cafetería">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1C1513">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1513'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23D39662'%3E@%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair Display (logo, «MENÚ», títulos) y Karla (nombres, precios y texto): la combinación clásica de carta de café -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400..700&family=Playfair+Display:ital,wght@0,700..800;1,500..600&display=swap">
+<link rel="stylesheet" href="css/menu.css?v=3">
+</head>
+<body>
+<a class="saltar" href="#carta">Saltar a la carta</a>
+
+<header class="top">
+  <a href="./" class="logo" aria-label="Fec@fe, menú">fec<span>@</span>fe</a>
+  <button type="button" class="estado" id="estado" aria-expanded="false" aria-controls="horario-pop"><i aria-hidden="true"></i><span>…</span></button>
+  <a href="nosotros.html" class="top-link">Nosotros</a>
+  <div class="horario-pop" id="horario-pop" hidden>
+    <p class="hp-titulo">Horario</p>
+    <table><caption class="sr-only">Horario de Fec@fe</caption><tbody id="horario"></tbody></table>
+    <a href="nosotros.html#visita">Cómo llegar</a>
+  </div>
+</header>
+
+<div class="portada">
+  <p class="portada-marca">Fecafe</p>
+  <h1 class="portada-titulo">Menú</h1>
+</div>
+
+<div class="barra" id="barra">
+  <div class="buscador">
+    <label for="buscar" class="sr-only">Buscar en el menú</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="buscar" placeholder="Busca un latte, un wrap, fresa…" autocomplete="off" enterkeyhint="search" aria-describedby="resultado">
+    <button type="button" class="limpiar" id="limpiar" aria-label="Borrar la búsqueda" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="sugerencias" id="sugerencias" hidden>
+    <span>Prueba con</span>
+    <div id="sug-lista"></div>
+  </div>
+  <nav class="cats" aria-label="Categorías del menú"><ul id="cats"></ul></nav>
+</div>
+
+<main id="carta" tabindex="-1">
+  <p class="cargando" id="cargando">Cargando el menú…</p>
+</main>
+<p class="sr-only" id="resultado" aria-live="polite"></p>
+
+<footer class="pie">
+  <p id="nota-precios"></p>
+  <p class="pie-links"><a href="nosotros.html">Nuestra historia y cómo llegar</a> · <a href="tel:+18092423614">809-242-3614</a></p>
+</footer>
+
+<button type="button" class="arriba" id="arriba" aria-label="Volver arriba" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="barra-pedido" id="barra-pedido" hidden>
+  <button type="button" id="abrir-pedido" aria-haspopup="dialog">
+    <span class="bp-cant" id="bp-cant">0</span><span id="bp-texto">Ver mi pedido</span><b id="bp-total"></b>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-texto"></span>
+  <button type="button" id="toast-deshacer">Deshacer</button>
+</div>
+
+<!-- Ficha del producto: se abre al tocar cualquier producto -->
+<dialog id="ficha" class="hoja" aria-labelledby="fi-titulo">
+  <form method="dialog" class="dlg" id="form-ficha">
+    <div class="hoja-cab">
+      <p class="fi-cat" id="fi-cat"></p>
+      <button class="cerrar" value="cancel" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <h2 id="fi-titulo"></h2>
+    <p class="fi-precio" id="fi-precio"></p>
+    <p class="fi-desc" id="fi-desc"></p>
+    <div id="fi-opciones"></div>
+    <div class="fi-pie" id="fi-pie">
+      <div class="paso grande" role="group" aria-label="Cantidad">
+        <button type="button" id="fi-menos" aria-label="Uno menos">−</button>
+        <output id="fi-cant" aria-live="polite">1</output>
+        <button type="button" id="fi-mas" aria-label="Uno más">+</button>
+      </div>
+      <button type="submit" value="ok" class="btn btn-accion" id="fi-ok">Agregar</button>
+    </div>
+    <p class="fi-mesa" id="fi-mesa" hidden></p>
+  </form>
+</dialog>
+
+<dialog id="dlg-pedido" class="hoja" aria-labelledby="pd-titulo">
+  <form method="dialog" class="dlg" id="form-pedido" novalidate>
+    <div class="hoja-cab">
+      <h2 id="pd-titulo">Tu pedido</h2>
+      <button class="cerrar" value="cancel" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="pd-armar">
+      <ul class="lineas" id="lineas"></ul>
+      <p class="total">Total <b id="pd-total"></b></p>
+      <div id="pd-datos">
+        <fieldset class="modo">
+          <legend>¿Cómo lo quieres?</legend>
+          <label><input type="radio" name="modo" value="Para recoger" checked> Paso a recogerlo</label>
+          <label><input type="radio" name="modo" value="A domicilio"> A domicilio</label>
+        </fieldset>
+        <label class="campo">Tu nombre<input name="nombre" autocomplete="name" maxlength="60" required></label>
+        <label class="campo" id="campo-dir" hidden>Dirección de entrega<input name="dir" autocomplete="street-address" maxlength="160"></label>
+        <label class="campo">Nota para la cocina (opcional)<input name="nota" maxlength="160"></label>
+        <p class="error" id="pd-error" role="alert"></p>
+      </div>
+      <div class="dlg-acc">
+        <button type="button" class="btn btn-texto" id="vaciar">Vaciar</button>
+        <button type="button" class="btn btn-accion" id="enviar">Enviar por WhatsApp</button>
+      </div>
+    </div>
+    <div id="pd-listo" class="listo" hidden>
+      <p class="listo-titulo">¡Gracias! Tu pedido va en camino a WhatsApp.</p>
+      <p>Si WhatsApp no se abrió, toca el botón de abajo. Te confirmamos por ahí el tiempo de preparación.</p>
+      <a class="btn btn-borde" id="reabrir-wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
+      <div class="dlg-acc">
+        <button type="button" class="btn btn-texto" id="volver">Volver a mi pedido</button>
+        <button type="button" class="btn btn-accion" id="terminar">Vaciar y seguir viendo</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/menu-data.js?v=3"></script>
+<script src="js/menu.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+/* Diseño inspirado en el menú en PDF de Fecafe (6/12/2026): «MENÚ» grande, títulos finos en mayúsculas con raya,
+   nombres en mayúsculas espaciadas, precio en negrita, descripción gris y una foto por sección.
+   Paleta tomada del Instagram de Fecafe (6/12/2026): negro del logo, corteza y caramelo del croissant, miga y crema.
+   --accion es el color de los botones (corteza; en modo oscuro, caramelo claro). */
+/* Fec@fe: la carta (index.html). nosotros.html la carga también y le suma css/nosotros.css.
+   Colores, letras y medidas: los tokens de :root (modo claro y oscuro). */
+/* ---------- Tokens ---------- */
+:root {
+  --kraft: #EFE4D3;
+  --kraft-2: #E9DCC8;
+  --crema: #FBF7F1;
+  --tinta: #1C1513;
+  --tinta-suave: #6B5A4E;
+  --espresso: #1C1513;
+  --sobre-espresso: #F4E8D4;
+  --accion: #8B401C;
+  --accion-hover: #7A3818;
+  --sobre-accion: #FFFFFF;
+  --accion-suave: #F3E3D3;
+  --ambar: #D39662;
+  --ambar-hover: #E4B688;
+  --linea: #D9C9B4;
+  --patron: #7A5A3C;
+  --patron-op: .12;
+  --error: #A32117;
+
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Karla', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 28px;
+  --nav-h: 64px;
+  --sombra: 0 30px 60px -30px rgba(42, 26, 17, .55);
+  --suave: cubic-bezier(.2, .8, .2, 1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kraft: #1A1412;
+    --kraft-2: #201814;
+    --crema: #241B17;
+    --tinta: #F4E8D4;
+    --tinta-suave: #C4AE92;
+    --espresso: #120D0B;
+    --accion: #E4B688;
+    --accion-hover: #EFC79D;
+    --sobre-accion: #1C1513;
+    --accion-suave: #3A2A20;
+    --ambar: #E4B688;
+    --ambar-hover: #EFC79D;
+    --linea: #46362B;
+    --patron: #D2B08A;
+    --patron-op: .05;
+    --error: #F2B8B5;
+    --sombra: 0 30px 60px -30px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --kraft: #1A1412;
+  --kraft-2: #201814;
+  --crema: #241B17;
+  --tinta: #F4E8D4;
+  --tinta-suave: #C4AE92;
+  --espresso: #120D0B;
+  --accion: #E4B688;
+  --accion-hover: #EFC79D;
+  --sobre-accion: #1C1513;
+  --accion-suave: #3A2A20;
+  --ambar: #E4B688;
+  --ambar-hover: #EFC79D;
+  --linea: #46362B;
+  --patron: #D2B08A;
+  --patron-op: .05;
+  --error: #F2B8B5;
+  --sombra: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans); font-size: 1.0625rem; line-height: 1.5;
+  background: var(--crema); color: var(--tinta); overflow-x: clip; -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* La carta lleva el mismo papel de panadería que nosotros.html: kraft con «fec@fe» repetido en cursiva. */
+body:not(.nosotros) { background: var(--kraft-2); }
+body:not(.nosotros)::before {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background-color: var(--patron); opacity: var(--patron-op);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='124'%3E%3Cg font-family='Georgia,serif' font-style='italic' font-size='25'%3E%3Ctext x='12' y='46' transform='rotate(-16 52 40)'%3Efec@fe%3C/text%3E%3Ctext x='127' y='108' transform='rotate(-16 167 102)'%3Efec@fe%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 230px 124px repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='124'%3E%3Cg font-family='Georgia,serif' font-style='italic' font-size='25'%3E%3Ctext x='12' y='46' transform='rotate(-16 52 40)'%3Efec@fe%3C/text%3E%3Ctext x='127' y='108' transform='rotate(-16 167 102)'%3Efec@fe%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 230px 124px repeat;
+  transform: rotate(-6deg);
+}
+body.con-pedido { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+button, input { font: inherit; color: inherit; }
+button, a, label { -webkit-tap-highlight-color: transparent; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ambar); color: var(--espresso); padding: .6rem 1rem; border-radius: var(--r-sm); }
+.saltar:focus { top: 1rem; }
+
+/* ---------- Cabecera: logo, abierto/cerrado, Nosotros ---------- */
+.top {
+  display: flex; align-items: center; gap: .75rem;
+  padding: calc(.6rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left));
+  background: var(--espresso); color: var(--sobre-espresso);
+}
+.logo {
+  font-family: var(--serif); font-style: italic; font-weight: 600;
+  font-size: 1.85rem; letter-spacing: -.01em; line-height: 1; text-decoration: none;
+}
+.logo span { color: var(--ambar); }
+.estado {
+  display: inline-flex; align-items: center; gap: .45rem; min-width: 0;
+  padding: .3rem .8rem .3rem .7rem; border-radius: 999px; font-size: .875rem; white-space: nowrap;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1);
+}
+.estado span { display: grid; line-height: 1.15; }
+.estado b { font-weight: 600; }
+.estado small { font-size: .78rem; opacity: .85; }
+.estado i { width: 8px; height: 8px; border-radius: 50%; background: #9A8A78; flex: none; }
+.estado.abierto i { background: #8FD17A; box-shadow: 0 0 0 3px rgba(143, 209, 122, .2); }
+.top-link {
+  margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; padding-inline: .25rem;
+  font-weight: 600; font-size: .95rem; text-underline-offset: 4px;
+}
+
+/* ---------- Portada: «Fecafe / MENÚ» ---------- */
+.portada { max-width: 720px; margin: 0 auto; padding: 1.3rem max(1rem, env(safe-area-inset-left)) .5rem; }
+.portada-marca { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.8rem; line-height: 1; margin-left: .06em; }
+.portada-titulo { font-family: var(--serif); font-weight: 800; font-size: clamp(3.7rem, 18.5vw, 5.8rem); line-height: .95; letter-spacing: .01em; text-transform: uppercase; }
+
+/* ---------- Barra fija: buscador + categorías ---------- */
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--kraft-2); box-shadow: 0 1px 0 var(--linea);
+  padding: .7rem max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+}
+.buscador { position: relative; display: block; }
+.buscador > svg {
+  position: absolute; left: .95rem; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; opacity: .6;
+}
+.buscador input {
+  width: 100%; min-height: 46px; padding: .6rem 1rem .6rem 2.7rem; font-size: 1rem;
+  border-radius: 999px; border: 1.5px solid var(--tinta-suave); background: var(--kraft); color: var(--tinta);
+}
+.buscador input::placeholder { color: var(--tinta-suave); opacity: 1; }
+.cats { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: -1rem; padding-inline: 1rem; }
+.cats::-webkit-scrollbar { display: none; }
+.cats ul { display: flex; gap: .4rem; list-style: none; padding-block: .55rem .6rem; width: max-content; }
+.cats a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem;
+  border-radius: 999px; border: 1.5px solid var(--tinta-suave);
+  font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+}
+.cats a[aria-current] { background: var(--espresso); border-color: var(--espresso); color: var(--sobre-espresso); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cats a[aria-current] { background: var(--ambar); border-color: var(--ambar); color: #140D09; } }
+
+/* ---------- Horario al tocar el estado ---------- */
+.top { position: relative; }
+button.estado { color: inherit; cursor: pointer; text-align: left; min-height: 44px; }
+button.estado:hover { background: rgba(255, 255, 255, .14); }
+.horario-pop {
+  position: absolute; z-index: 40; top: calc(100% - .3rem); left: max(1rem, env(safe-area-inset-left)); width: min(300px, calc(100% - 2rem));
+  padding: .9rem 1rem .8rem; border-radius: var(--r-md); background: var(--crema); color: var(--tinta);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .45); border: 1px solid var(--linea);
+  animation: aparece .18s var(--suave);
+}
+.hp-titulo { margin-bottom: .3rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.horario-pop table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.horario-pop td { padding: .3rem 0; border-bottom: 1px dashed var(--linea); }
+.horario-pop td + td { text-align: right; }
+.horario-pop tr.hoy td { font-weight: 700; color: var(--accion); }
+.horario-pop a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 4px; }
+@keyframes aparece { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- Buscador: borrar y sugerencias ---------- */
+.buscador input { padding-right: 3rem; }
+.buscador input::-webkit-search-cancel-button { display: none; }
+.limpiar {
+  position: absolute; right: 1px; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--tinta-suave);
+}
+.limpiar svg { position: static; transform: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; opacity: 1; }
+.sugerencias { display: flex; align-items: center; gap: .5rem; padding-top: .55rem; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; }
+.sugerencias::-webkit-scrollbar { display: none; }
+.sugerencias > span { font-size: .85rem; color: var(--tinta-suave); white-space: nowrap; }
+.sugerencias > div, .sug-vacio { display: flex; gap: .4rem; }
+.sug-vacio { flex-wrap: wrap; margin-top: .6rem; }
+.sug {
+  min-height: 36px; padding: 0 .85rem; border-radius: 999px; white-space: nowrap;
+  background: var(--accion-suave); color: var(--tinta); font-size: .9rem; font-weight: 600;
+}
+.sug:active { transform: scale(.96); }
+/* las sugerencias van sobre la carta: 36 px se compensan con el margen alrededor */
+.sugerencias .sug { position: relative; }
+.sugerencias .sug::after { content: ""; position: absolute; inset: -4px 0; }
+
+/* ---------- Carta ---------- */
+#carta { max-width: 720px; margin: 0 auto; padding: .25rem max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left)); outline: 0; }
+.cargando, .vacio { padding: 2rem 0; color: var(--tinta-suave); }
+.vacio p:first-child { color: var(--tinta); font-weight: 600; }
+.cat { padding-top: 2.4rem; scroll-margin-top: 140px; }
+.cat.con-foto { padding-top: 1.6rem; }
+.cat:last-child { min-height: calc(100dvh - 130px); }
+/* título fino en mayúsculas con una raya hasta el borde */
+.cat-cab { display: flex; align-items: center; gap: 1rem; padding-bottom: .3rem; }
+.cat-cab::after { content: ""; flex: 1; height: 2px; background: var(--tinta); transform: translateY(1px); }
+.cat-cab h2 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.7rem; line-height: 1.1; outline: 0; }
+.cat-nota { font-size: .85rem; color: var(--tinta-suave); margin-top: .1rem; }
+/* la foto de la sección: de borde a borde en el teléfono */
+/* overflow: clip (y no hidden) para que el parallax mida el desplazamiento de la página y no el de la foto */
+.cat-foto { position: relative; margin: 0 calc(-1 * max(1rem, env(safe-area-inset-left))) 1.3rem; height: 220px; overflow: hidden; overflow: clip; background: var(--kraft-2); }
+/* la foto sobra un 7 % arriba y abajo para el parallax */
+.cat-foto img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; display: block; }
+.items { list-style: none; }
+.grupo {
+  display: flex; align-items: center; gap: .8rem; margin-top: 1.8rem; padding-bottom: .2rem;
+  font-family: var(--serif); font-style: italic; font-size: 1.3rem; font-weight: 500; line-height: 1.15; color: var(--tinta);
+}
+.grupo::after { content: ""; flex: 1; height: 1px; background: var(--tinta); opacity: .5; }
+/* extras como en el PDF: «+ SYRUP  RD$ 55» */
+.extras-lista { list-style: none; display: grid; gap: .25rem; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--linea); }
+.extras-lista li { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.extras-lista b { letter-spacing: .05em; white-space: nowrap; }
+.desc .ex { white-space: nowrap; }
+
+/* Cada producto: toda la fila abre la ficha; el + o el − n + quedan encima */
+.item {
+  position: relative;
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .2rem .9rem;
+  padding: .75rem 0 .65rem;
+  transition: background-color .15s;
+}
+.item:has(.ver:active) { background: var(--kraft); }
+.item-txt { display: contents; }
+.item-n { grid-row: 1; font-size: .875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; }
+/* los botones no heredan mayúsculas ni espaciado: se les pide */
+.ver { text-align: left; font-weight: inherit; line-height: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0; }
+.bandera { display: inline-block; width: 21px; height: 13px; margin-right: .55em; vertical-align: -1px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+.ver::after { content: ""; position: absolute; inset: 0; }
+.ver:focus-visible { outline: none; }
+.item:has(.ver:focus-visible) { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 6px; }
+.item .precio { grid-row: 1; grid-column: 2; }
+.control { grid-row: 1 / span 2; grid-column: 3; align-self: start; position: relative; z-index: 1; }
+.control:empty { display: none; }
+.item .desc, .item .etiqueta { grid-column: 1 / 3; justify-self: start; }
+.item.solo .desc, .item.solo .etiqueta { grid-column: 1 / -1; }
+mark { background: color-mix(in srgb, var(--ambar) 55%, transparent); color: inherit; border-radius: 3px; padding: 0 .08em; }
+.desc { font-size: .925rem; color: var(--tinta-suave); line-height: 1.45; margin-top: .05rem; }
+/* «(Fruta de temporada)» entre paréntesis, como en el PDF */
+.etiqueta { display: inline-block; font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--tinta-suave); }
+.etiqueta::before { content: "("; }
+.etiqueta::after { content: ")"; }
+.precio { font-weight: 700; font-size: .95rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.precio small { font-weight: 400; font-size: .8rem; letter-spacing: 0; color: var(--tinta-suave); }
+.precio.sin { font-weight: 400; font-size: .85rem; letter-spacing: 0; color: var(--tinta-suave); }
+/* + con borde, tranquilo como un menú impreso; al agregar se llena (− n +) */
+.agregar {
+  position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: transparent; color: var(--accion); box-shadow: inset 0 0 0 1.5px var(--accion); transition: transform .16s var(--suave);
+}
+.agregar:hover { background: var(--accion-suave); }
+.agregar svg, .paso svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.agregar svg { width: 18px; height: 18px; }
+.agregar:active, .paso button:active { transform: scale(.92); }
+.insignia {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  display: grid; place-items: center; font-size: .75rem; font-weight: 700;
+  background: var(--ambar); color: #1C1513; box-shadow: 0 0 0 2px var(--crema);
+}
+/* − n + : en la fila, en la ficha y en el pedido */
+.paso { display: flex; align-items: center; border-radius: 999px; background: var(--accion); color: var(--sobre-accion); animation: abre .2s var(--suave); }
+.paso button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.35rem; line-height: 1; color: inherit; transition: transform .16s var(--suave); }
+.paso button:disabled { opacity: .4; cursor: default; }
+.paso output { min-width: 1.4rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.paso.grande button { width: 48px; height: 48px; }
+.lineas .paso { background: none; color: var(--tinta); border: 1.5px solid var(--tinta-suave); animation: none; }
+@keyframes abre { from { transform: scale(.85); opacity: .4; } }
+
+.pie { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; font-size: .9rem; color: var(--tinta-suave); display: grid; gap: .4rem; }
+.pie-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--tinta); font-weight: 600; }
+#nota-precios { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- Volver arriba ---------- */
+.arriba {
+  position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 25;
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--espresso); color: var(--sobre-espresso); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45);
+  animation: aparece-abajo .2s var(--suave);
+}
+.arriba svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+body.con-pedido .arriba { bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+/* mientras se ve el aviso, el botón se aparta para no taparlo */
+body.con-aviso .arriba { opacity: 0; pointer-events: none; }
+@keyframes aparece-abajo { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Barra del pedido / lista ---------- */
+.barra-pedido {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: .6rem max(1rem, env(safe-area-inset-right)) calc(.6rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left));
+  background: linear-gradient(transparent, var(--kraft-2) 30%);
+  animation: sube .32s var(--suave);
+}
+.barra-pedido button {
+  width: 100%; max-width: 720px; margin: 0 auto; min-height: 56px; display: flex; align-items: center; gap: .75rem;
+  padding: 0 1.1rem; border-radius: 999px; background: var(--accion); color: var(--sobre-accion); font-weight: 600; box-shadow: var(--sombra);
+}
+.barra-pedido b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.bp-cant { min-width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: var(--sobre-accion); color: var(--accion); font-size: .9rem; }
+.bp-cant.salta { animation: salta .45s var(--suave); }
+@keyframes sube { from { transform: translateY(110%); } }
+@keyframes salta { 30% { transform: scale(1.35); } 60% { transform: scale(.92); } }
+
+/* ---------- Aviso con «Deshacer» ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 60; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 2rem); display: flex; align-items: center; gap: .5rem;
+  padding: .3rem .4rem .3rem 1rem; border-radius: 999px; min-height: 48px;
+  background: var(--tinta); color: var(--crema); font-size: .95rem; font-weight: 500;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .5);
+}
+body.con-pedido .toast { bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
+.toast.entra { animation: toast .25s var(--suave); }
+.toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast button { min-height: 40px; padding: 0 .9rem; border-radius: 999px; font-weight: 700; color: var(--crema); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@keyframes toast { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* ---------- Hojas (ficha del producto y pedido) ---------- */
+dialog {
+  width: min(560px, 100%); max-width: 100%; max-height: 92dvh; margin: auto auto 0; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--crema); color: var(--tinta); padding: 0; overflow: auto; overscroll-behavior: contain;
+}
+dialog[open] { animation: hoja .28s var(--suave); }
+dialog[open]::backdrop { animation: velo .25s ease; }
+@media (min-width: 600px) { dialog { margin: auto; border-radius: var(--r-lg); } }
+dialog::backdrop { background: rgba(20, 13, 9, .55); }
+@keyframes hoja { from { transform: translateY(40px); opacity: 0; } }
+@keyframes velo { from { opacity: 0; } }
+.dlg { display: grid; gap: .9rem; padding: .6rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom, 0px)); }
+.hoja .dlg::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 4px; background: var(--linea); margin-bottom: -.2rem; }
+.hoja-cab { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; }
+.cerrar { width: 44px; height: 44px; margin-right: -.6rem; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cerrar:hover { background: var(--kraft); }
+.dlg h2 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.65rem; line-height: 1.15; }
+.fi-cat { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-suave); }
+#fi-titulo { margin-top: -.5rem; }
+.fi-precio { font-size: 1.15rem; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; margin-top: -.4rem; }
+.fi-precio small { font-size: .85rem; font-weight: 400; color: var(--tinta-suave); }
+.fi-desc { color: var(--tinta-suave); }
+.fi-pie { display: flex; align-items: center; gap: .75rem; position: sticky; bottom: 0; padding-top: .6rem; background: var(--crema); }
+.fi-pie .btn { flex: 1; min-height: 52px; }
+.fi-mesa { padding: .7rem .9rem; border-radius: var(--r-sm); background: var(--kraft); font-weight: 600; }
+fieldset { border: 0; display: grid; gap: .35rem; min-width: 0; }
+legend { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .3rem; }
+.opcional { font-weight: 400; color: var(--tinta-suave); }
+.op {
+  display: flex; align-items: center; gap: .7rem; min-height: 50px; padding: .4rem .9rem;
+  border: 1.5px solid var(--linea); border-radius: var(--r-md); cursor: pointer; transition: border-color .15s, background-color .15s;
+}
+.op:has(input:checked) { border-color: var(--accion); background: var(--accion-suave); }
+.op:has(input:focus-visible) { outline: 3px solid var(--ambar); outline-offset: 2px; }
+.op:has(input:disabled) { cursor: default; }
+.op b { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.op input, .modo input { width: 20px; height: 20px; accent-color: var(--accion); flex: none; }
+.op input:focus-visible { outline: none; }
+.modo label { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+.campo { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+.campo input { min-height: 46px; padding: .5rem .8rem; border-radius: var(--r-sm); border: 1.5px solid var(--tinta-suave); background: var(--kraft); font-weight: 400; }
+.lineas { list-style: none; display: grid; gap: .6rem; }
+.lineas li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .6rem; font-variant-numeric: tabular-nums; }
+.lineas b { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.lineas small { display: block; color: var(--tinta-suave); }
+.lineas .paso button { width: 40px; height: 40px; }
+.lp { min-width: 4.6rem; text-align: right; }
+.total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; border-top: 2px solid var(--tinta); padding-top: .5rem; }
+.error { color: var(--error); min-height: 1.2em; font-size: .95rem; }
+.error:empty { display: none; }
+.dlg-acc { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .3rem; }
+#pd-armar { display: grid; gap: .9rem; }
+.listo { display: grid; gap: .8rem; justify-items: center; text-align: center; padding: 1rem 0 .5rem; }
+.listo-titulo { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.45rem; line-height: 1.25; max-width: 22ch; }
+.listo p:not(.listo-titulo) { color: var(--tinta-suave); max-width: 36ch; }
+.listo .dlg-acc { justify-content: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.2rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.btn-accion { background: var(--accion); color: var(--sobre-accion); }
+.btn-borde { border: 1.5px solid var(--tinta-suave); }
+.btn-texto { text-decoration: underline; text-underline-offset: 4px; }
+/* ---------- Movimiento de las fotos y los títulos (solo con transform, opacity y clip-path) ----------
+   .anima la pone menu.js: sin JavaScript todo se ve quieto. Con «reducir movimiento», nada se mueve. */
+@media (prefers-reduced-motion: no-preference) {
+  /* la foto se abre como un telón al entrar en pantalla... */
+  .anima .cat-foto { clip-path: inset(9% 0 9% 0); transition: clip-path .9s cubic-bezier(.22, 1, .36, 1); }
+  .anima .cat.visible .cat-foto { clip-path: inset(0); }
+  /* ...y se asienta cuando termina de cargar (nunca aparece de golpe a medio bajar) */
+  .anima .cat-foto img { opacity: 0; scale: 1.08; transition: opacity .7s ease-out, scale 1.2s cubic-bezier(.22, 1, .36, 1); }
+  .anima .cat.visible .cat-foto img.cargada { opacity: 1; scale: 1; }
+  /* la raya del título se dibuja de izquierda a derecha */
+  .anima .cat-cab::after { transform-origin: left center; scale: 0 1; transition: scale .8s cubic-bezier(.22, 1, .36, 1) .15s; }
+  .anima .cat.visible .cat-cab::after { scale: 1 1; }
+  /* parallax suave en el teléfono, atado al desplazamiento (lo mueve el navegador, sin JavaScript) */
+  @supports (animation-timeline: view()) {
+    @media (max-width: 899px) {
+      .cat-foto img { animation: paralaje linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    }
+  }
+}
+@keyframes paralaje { from { translate: 0 -5%; } to { translate: 0 5%; } }
+
+/* ---------- Escritorio: como el PDF, la lista a la izquierda y la foto grande fija a la derecha ---------- */
+@media (min-width: 900px) {
+  .portada, #carta, .pie { max-width: 1100px; }
+  .portada-titulo { font-size: 6.5rem; }
+  .barra { padding-inline: max(1rem, calc((100% - 1100px) / 2)); }
+  .cat.con-foto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 0 3.5rem; align-items: start; }
+  .cat.con-foto .cat-foto { order: 2; position: sticky; top: 140px; height: calc(100vh - 170px); max-height: 760px; margin: 0; border-radius: var(--r-md); }
+  .cat-foto img { top: 0; height: 100%; }
+  /* sin foto: los productos en dos columnas a todo el ancho, como un menú impreso (sin media pantalla vacía) */
+  .cat:not(.con-foto) .items, .cat:not(.con-foto) .extras-lista { columns: 2; column-gap: 3.5rem; }
+  .cat:not(.con-foto) .item, .cat:not(.con-foto) .extras-lista li { break-inside: avoid; }
+  .cat:not(.con-foto) .extras-lista { display: block; }
+  .cat:not(.con-foto) .extras-lista li { margin-bottom: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

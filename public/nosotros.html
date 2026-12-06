@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nosotros · Fec@fe, panadería artesanal y café en La Vega</title>
+<meta name="description" content="Fec@fe, panadería artesanal y café en La Vega, República Dominicana. Todo hecho desde cero, con fe, desde 2007: nuestra casa, nuestro croissant, lo que sale del horno y cómo llegar.">
+<meta name="theme-color" content="#1C1513">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1513'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23D39662'%3E@%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Playfair Display normal y cursiva (títulos de estas secciones) y Karla para el texto -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400..700&family=Playfair+Display:ital,wght@0,500..800;1,500..700&display=swap">
+<link rel="stylesheet" href="css/menu.css?v=3">
+<link rel="stylesheet" href="css/nosotros.css?v=3">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="nosotros">
+<a class="saltar" href="#casa">Saltar al contenido</a>
+
+<header class="top">
+  <a href="./" class="logo" aria-label="Fec@fe, ir al menú">fec<span>@</span>fe</a>
+  <a href="./" class="top-link">← Menú</a>
+</header>
+
+<main>
+
+  <!-- ============ NUESTRA CASA ============ -->
+  <section class="casa kraft" id="casa" aria-labelledby="t-casa">
+    <div class="wrap casa-in">
+      <figure class="casa-foto revela">
+        <div class="arco">
+          <img src="img/cafefecafe.webp" width="681" height="841" loading="lazy" data-parallax="0.06"
+               alt="Latte con arte en forma de corazón junto a rebanadas de pan de calabaza con arándanos y muffins con streusel, sobre una mesa de madera">
+        </div>
+        <svg class="vapor" viewBox="0 0 60 90" aria-hidden="true" focusable="false">
+          <path d="M18 86 C 10 70, 26 60, 18 44 S 24 18, 16 4"/>
+          <path d="M30 86 C 22 68, 38 58, 30 42 S 36 16, 28 2"/>
+          <path d="M42 86 C 34 70, 50 60, 42 44 S 48 18, 40 4"/>
+        </svg>
+      </figure>
+
+      <div class="casa-texto revela">
+        <h2 id="t-casa">Una casa donde el café se toma sin prisa</h2>
+        <p>Aquí nada sale de una caja. La masa se trabaja cada mañana, el pan se hornea en casa y el café se sirve como se lo servirías a alguien que quieres.</p>
+        <p>Desde 2007, Fec@fe ha sido la mesa de siempre para muchas familias de La Vega: la del desayuno antes del trabajo, la de la tarde con los amigos, la de celebrar lo pequeño. Bocado a bocado, taza a taza, lo que se prueba es cariño que ha perdurado con fe.</p>
+        <p class="firma">Pasa, estás en casa.</p>
+        <dl class="datos">
+          <div><dt>2007</dt><dd>abriendo puertas</dd></div>
+          <div><dt>Desde cero</dt><dd>cada receta</dd></div>
+          <div><dt>La Vega</dt><dd>de aquí, para aquí</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CROISSANT ============ -->
+  <section class="croissant oscuro" aria-labelledby="t-croissant">
+    <div class="wrap croissant-in">
+      <figure class="croissant-foto revela">
+        <img src="img/croasanfecafe.webp" width="831" height="855" loading="lazy"
+             alt="Croissant de Fec@fe cortado por la mitad, mostrando sus capas y su miga abierta, con las palabras tierno, amor y cuidado">
+      </figure>
+      <div class="croissant-texto">
+        <h2 id="t-croissant" class="revela">La firma de la casa: nuestro croissant</h2>
+        <p class="lead revela">Si lo cortas por la mitad, se nota. Cada capa lleva su tiempo y no hay atajos.</p>
+        <ul class="puntos">
+          <li class="revela" style="--i:0"><strong>Tierno</strong><p>Por dentro suave, con esa miga abierta que solo da una masa bien laminada.</p></li>
+          <li class="revela" style="--i:1"><strong>Amor</strong><p>Se hace a mano, en tandas pequeñas, por gente que disfruta hacerlo.</p></li>
+          <li class="revela" style="--i:2"><strong>Cuidado</strong><p>Dorado justo, crujiente por fuera. Si no sale perfecto, no sale a la vitrina.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEL HORNO ============ -->
+  <section class="horno kraft" id="horno" aria-labelledby="t-horno">
+    <div class="wrap">
+      <div class="horno-cabeza revela">
+        <div>
+          <h2 id="t-horno">Recién salido del horno</h2>
+          <p class="lead">La vitrina cambia cada día según lo que sale del horno. Escríbenos y te decimos qué hay hoy.</p>
+        </div>
+        <a class="btn btn-accion" id="btn-vitrina" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+          ¿Qué hay hoy en vitrina?
+        </a>
+      </div>
+
+      <div class="horno-grid">
+        <figure class="pieza pieza-alta revela">
+          <div class="pieza-foto">
+            <img src="img/galletasfecafe.webp" width="840" height="804" loading="lazy"
+                 alt="Bandeja con cuatro galletas gruesas sobre papel con el logo de Fec@fe: red velvet, s'mores con malvavisco, chispas con Oreo y doble chocolate">
+          </div>
+          <figcaption><b>Galletas gorditas</b><span>Red velvet, s'mores, Oreo y doble chocolate. Grandes, blanditas por dentro.</span></figcaption>
+        </figure>
+        <figure class="pieza revela">
+          <div class="pieza-foto">
+            <img src="img/postrefecafe.webp" width="854" height="850" loading="lazy"
+                 alt="Danesas de hojaldre doradas con fresas y arándanos glaseados">
+          </div>
+          <figcaption><b>Danesas de frutos rojos</b><span>Hojaldre de mantequilla con fresas y arándanos.</span></figcaption>
+        </figure>
+        <figure class="pieza revela">
+          <div class="pieza-foto">
+            <img src="img/cafefecafe.webp" width="681" height="841" loading="lazy" class="recorte-pan"
+                 alt="Rebanadas de pan de calabaza con arándanos y muffins con streusel en un plato blanco">
+          </div>
+          <figcaption><b>Pan de calabaza</b><span>Con arándanos, húmedo y especiado. Uno de nuestros panes de temporada.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISÍTANOS ============ -->
+  <section class="visita kraft" id="visita" aria-labelledby="t-visita">
+    <div class="wrap visita-in">
+      <div class="revela">
+        <h2 id="t-visita">Ven a vernos</h2>
+        <p class="lead">Terraza con plantas, bombillos y buena conversación. También llevamos a domicilio.</p>
+        <table class="horario">
+          <caption class="sr-only">Horario de Fec@fe</caption>
+          <tbody id="horario"></tbody>
+        </table>
+      </div>
+      <div class="tarjeta-dir oscuro revela">
+        <div>
+          <p class="tarjeta-etiqueta">Dónde estamos</p>
+          <address>Av. García Godoy,<br>Concepción de La Vega,<br>República Dominicana</address>
+        </div>
+        <div class="acciones">
+          <a class="btn btn-ambar" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fecafe%2C%20Av.%20Garc%C3%ADa%20Godoy%2C%20La%20Vega" target="_blank" rel="noopener">Cómo llegar con Google Maps</a>
+          <a class="btn btn-borde" href="tel:+18092423614">Llamar al 809-242-3614</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie-casa oscuro">
+  <div class="wrap pie-casa-in">
+    <div>
+      <a href="./" class="logo" aria-label="Fec@fe, ir al menú">fec<span>@</span>fe</a>
+      <p>Scratch artisan bakery café. Bocado a bocado, taza a taza, hecho con amor en La Vega desde 2007.</p>
+    </div>
+    <nav aria-label="Menú y redes sociales" class="redes">
+      <a href="./">Menú</a>
+      <a href="https://www.instagram.com/fecafecoffee/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/1590225291128895" target="_blank" rel="noopener">Facebook</a>
+      <a href="#" id="wa-pie" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/nosotros.js?v=3"></script>
+</body>
+</html>
