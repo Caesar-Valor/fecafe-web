@@ -163,7 +163,7 @@ svg { display: block; }
 .cats { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: -1rem; padding-inline: 1rem; }
 .cats::-webkit-scrollbar { display: none; }
 .cats ul { display: flex; gap: .4rem; list-style: none; padding-block: .55rem .6rem; width: max-content; }
-.cats a {
+.cats a, .cats-marca span {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem;
   border-radius: 999px; border: 1.5px solid var(--tinta-suave);
   font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
@@ -234,6 +234,7 @@ button.estado:hover { background: rgba(255, 255, 255, .14); }
   font-family: var(--serif); font-style: italic; font-size: 1.3rem; font-weight: 500; line-height: 1.15; color: var(--tinta);
 }
 .grupo::after { content: ""; flex: 1; height: 1px; background: var(--tinta); opacity: .5; }
+.grupo-nota { margin: -.1rem 0 .35rem; font-size: .9rem; color: var(--tinta-suave); }
 /* extras como en el PDF: «+ SYRUP  RD$ 55» */
 .extras-lista { list-style: none; display: grid; gap: .25rem; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--linea); }
 .extras-lista li { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -440,4 +441,77 @@ legend { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transf
   .cat:not(.con-foto) .extras-lista { display: block; }
   .cat:not(.con-foto) .extras-lista li { margin-bottom: .25rem; }
 }
+/* ---------- Movimiento de la carta (8/12/2026) ----------
+   Entrada de la portada, la pastilla que se desliza entre las categorías, títulos y productos que aparecen al entrar
+   en pantalla, la línea de avance bajo la barra y la respuesta al agregar al pedido.
+   Solo transform, opacity y clip-path. .anima la pone js/anima.js: sin JavaScript y con «reducir movimiento», todo quieto. */
+:root {
+  --sale: cubic-bezier(.16, 1, .3, 1);
+  --resorte: cubic-bezier(.34, 1.56, .64, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --resorte: linear(0, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.103, 1.081 31.8%, 1.007 41%, .989 45.1%, .983 50%, .991 63.3%, 1.001 78.5%, 1); }
+}
+.letra { display: inline-block; }
+/* la copia oscura de las pastillas: encima de las de verdad, sin recibir el dedo, recortada a la marcada */
+.cats.con-marca { position: relative; }
+.cats .cats-marca { display: none; position: absolute; top: 0; left: 1rem; pointer-events: none; clip-path: inset(0 100% 0 0 round 999px); }
+.cats-marca span { background: var(--espresso); border-color: var(--espresso); color: var(--sobre-espresso); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cats-marca span { background: var(--ambar); border-color: var(--ambar); color: #140D09; } }
+.vuela { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+.vuela-punto { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--ambar); box-shadow: 0 0 0 3px var(--crema), 0 6px 14px -4px rgba(42, 26, 17, .5); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Portada: «Fecafe» aparece, «MENÚ» sube letra por letra, la terraza se abre como un telón y se asienta */
+  .anima .portada-marca { animation: entra-suave .9s var(--sale) .1s backwards; }
+  .anima .portada-titulo { clip-path: inset(-45% -8% 0 -8%); }
+  .anima .portada-titulo:not(.partida) { animation: entra-suave .6s ease-out 1.2s backwards; }   /* por si menu.js no llega */
+  .anima .portada-titulo .letra { animation: letra 1.1s var(--sale) backwards; animation-delay: calc(.2s + var(--i) * 75ms); }
+  .anima .cabecera-foto:not(.lista) { clip-path: inset(0 0 100% 0); }
+  .anima .cabecera-foto.lista { animation: telon 1.3s var(--sale) .1s backwards; }
+  .anima .cabecera-foto.lista img { animation: asienta 2.6s var(--sale) .1s backwards; }
+  .anima .barra { animation: entra-suave .8s var(--sale) .55s backwards; }
+  .anima .cats li { animation: entra-lado .7s var(--sale) backwards; animation-delay: calc(.65s + min(var(--i, 0), 7) * 45ms); }
+
+  /* La categoría marcada: una sola pastilla oscura que se desliza de una a otra */
+  .anima .cats .cats-marca { display: flex; transition: clip-path .55s var(--sale); }
+  .anima .cats .cats-marca li { animation: none; }
+  .cats-marca span { position: relative; }
+  .anima .cats.con-marca a[aria-current] { background: transparent; border-color: var(--tinta-suave); color: var(--tinta); }
+
+  /* Títulos de sección: suben desde detrás de una máscara (la raya ya se dibuja sola) */
+  .anima .cat-cab h2 { clip-path: inset(-.3em -.5em -.25em -.5em); }
+  .anima .cat-cab h2 span { display: inline-block; translate: 0 110%; opacity: 0; transition: translate 1s var(--sale), opacity .6s ease-out; }
+  .anima .cat.visible .cat-cab h2 span { translate: 0 0; opacity: 1; }
+
+  /* Productos: aparecen escalonados al entrar en pantalla (--d lo pone menu.js) */
+  .anima :is(.item, .grupo, .grupo-nota, .cat-nota, .extras-lista):not(.en) { opacity: 0; translate: 0 16px; }
+  .anima :is(.item, .grupo, .grupo-nota, .cat-nota, .extras-lista) { transition: opacity .7s ease-out var(--d, 0s), translate .9s var(--sale) var(--d, 0s), background-color .15s; }
+
+  /* Al agregar: el número salta con resorte */
+  .pop { animation: pop .5s var(--resorte); }
+  .insignia { animation: pop .5s var(--resorte); }
+  .agregar, .paso button { transition: transform .35s var(--resorte), background-color .15s; }
+  .agregar:active, .paso button:active { transform: scale(.88); transition-duration: .1s; }
+
+  /* «Abierto»: un latido suave alrededor del punto verde */
+  .estado.abierto i { position: relative; }
+  .estado.abierto i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #8FD17A; animation: latido 2.8s ease-out infinite; }
+
+  /* Línea de avance caramelo bajo la barra y parallax de la terraza (los mueve el navegador, sin JavaScript) */
+  @supports (animation-timeline: scroll()) {
+    .barra::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ambar); transform-origin: left center; scale: 0 1; animation: avance linear both; animation-timeline: scroll(root); }
+    .anima .cabecera-foto img { animation: paralaje-cab linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .anima .cabecera-foto.lista img { animation: asienta 2.6s var(--sale) .1s backwards, paralaje-cab linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+  }
+}
+@keyframes entra-suave { from { opacity: 0; transform: translateY(14px); } }
+@keyframes entra-lado { from { opacity: 0; transform: translateX(18px); } }
+@keyframes letra { from { transform: translateY(105%); } }
+@keyframes telon { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes asienta { from { scale: 1.18; } }
+@keyframes paralaje-cab { to { translate: 0 22%; } }
+@keyframes avance { to { scale: 1 1; } }
+@keyframes pop { 0% { scale: .6; } 100% { scale: 1; } }
+@keyframes latido { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

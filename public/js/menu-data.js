@@ -11,7 +11,7 @@
      d          descripción (solo las que ya estaban en el demo)
      temporada  true si depende de la fruta de temporada
      bandera    'us' o 'do': banderita junto al nombre (English muffin americano y dominicano)
-     grupo      subtítulo dentro de la categoría (Personales, Enteros por encargo)
+     grupo      subtítulo dentro de la categoría (Personales, Enteros por encargo); lo que va después de | sale debajo, en pequeño
      activo     false = no se muestra (pendiente de confirmar con Fecafe)
    Cada categoría puede tener "nota" y "foto" (src, alt y pos = encuadre de la foto).
    "adicionales": los demás adicionales de la caja; todavía no se muestran. */
@@ -307,14 +307,14 @@ window.FECAFE_MENU = {
         { id: 'apple-coffee-cake-personal', n: 'Apple coffee cake personal', p: 650, caja: 'Apple coffee cake personal', grupo: 'Personales' },
         { id: 'mini-bizcocho-coco', n: 'Mini bizcocho coco', p: 750, caja: 'Mini bizcocho coco', grupo: 'Personales' },
         { id: 'bizcocho-red-velvet-personal', n: 'Bizcocho red velvet personal', p: 1500, caja: 'Bizcocho red velvet personal', grupo: 'Personales' },
-        { id: 'chocolate-banana-bread-entero', n: 'Chocolate banana bread entero', p: 625, caja: 'Chocolate banana bread entero', grupo: 'Enteros (por encargo)' },
-        { id: 'lemon-pound-cake-entero', n: 'Lemon pound cake entero', p: 750, caja: 'Lemon pound cake entero', grupo: 'Enteros (por encargo)' },
-        { id: 'pumpkin-cranberry-entero', n: 'Pumpkin cranberry entero', p: 900, caja: 'Pumpkin cranberry entero', grupo: 'Enteros (por encargo)' },
-        { id: 'apple-coffee-cake-completo', n: 'Apple coffee cake completo', p: 1900, caja: 'Apple coffee cake completo', grupo: 'Enteros (por encargo)' },
-        { id: 'sublime-entero', n: 'Sublime entero', p: 1900, caja: 'Sublime entero', grupo: 'Enteros (por encargo)' },
-        { id: 'bizcocho-zanahoria-entero', n: 'Bizcocho zanahoria entero', p: 3000, caja: 'Bizcocho zanahoria entero', grupo: 'Enteros (por encargo)' },
-        { id: 'red-velvet-bizcocho-entero', n: 'Red velvet bizcocho entero', p: 3000, caja: 'Red velvet bizcocho entero', grupo: 'Enteros (por encargo)' },
-        { id: 'coconut-bizcocho-entero', n: 'Coconut bizcocho entero', p: 3700, caja: 'Coconut bizcocho entero', grupo: 'Enteros (por encargo)' }
+        { id: 'chocolate-banana-bread-entero', n: 'Chocolate banana bread entero', p: 625, caja: 'Chocolate banana bread entero', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'lemon-pound-cake-entero', n: 'Lemon pound cake entero', p: 750, caja: 'Lemon pound cake entero', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'pumpkin-cranberry-entero', n: 'Pumpkin cranberry entero', p: 900, caja: 'Pumpkin cranberry entero', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'apple-coffee-cake-completo', n: 'Apple coffee cake completo', p: 1900, caja: 'Apple coffee cake completo', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'sublime-entero', n: 'Sublime entero', p: 1900, caja: 'Sublime entero', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'bizcocho-zanahoria-entero', n: 'Bizcocho zanahoria entero', p: 3000, caja: 'Bizcocho zanahoria entero', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'red-velvet-bizcocho-entero', n: 'Red velvet bizcocho entero', p: 3000, caja: 'Red velvet bizcocho entero', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'coconut-bizcocho-entero', n: 'Coconut bizcocho entero', p: 3700, caja: 'Coconut bizcocho entero', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' }
       ]
     },
     {
@@ -337,19 +337,19 @@ window.FECAFE_MENU = {
         { id: 'cheesecake-berries-chocolate-blanco-y-fresas', n: 'Berries, chocolate blanco y fresas', p: 520, caja: 'Berries, chocolate blanco y fresas' },
         { id: 'cheesecake-tradicional-personal', n: 'Tradicional', p: 525, caja: 'Tradicional', grupo: 'Personales' },
         { id: 'cheesecake-brownie-personal', n: 'Brownie', p: 600, caja: 'Brownie', grupo: 'Personales' },
-        { id: 'cheesecake-clasico-entero', n: 'Clásico', p: 2200, caja: 'Clásico', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-topping-mermelada-entero', n: 'Topping mermelada', p: 2600, caja: 'Topping mermelada', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-keto-entero', n: 'Keto', p: 2800, caja: 'Keto', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-vasco-mermelada-topping-entero', n: 'Vasco mermelada topping', p: 2800, caja: 'Vasco mermelada topping', activo: false, grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-zanahoria-entero', n: 'Zanahoria', p: 3200, caja: 'Zanahoria', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-brownie-entero', n: 'Brownie', p: 3300, caja: 'Brownie', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-apple-crumble-entero', n: 'Apple crumble', p: 3800, caja: 'Apple crumble', activo: false, grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-cookie-cheesecake-entero', n: 'Cookie cheesecake', p: 3800, caja: 'Cookie cheesecake', activo: false, grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-guayaba-crumble-entero', n: 'Guayaba crumble', p: 3800, caja: 'Guayaba crumble', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-brownie-y-glaze-entero', n: 'Brownie y glaze', p: 3900, caja: 'Brownie y glaze', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-coco-entero', n: 'Coco', p: 3900, caja: 'Coco', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-pistacho-entero', n: 'Pistacho', p: 3900, caja: 'Pistacho', grupo: 'Enteros (por encargo)' },
-        { id: 'cheesecake-berries-chocolate-blanco-y-fresas-entero', n: 'Berries, chocolate blanco y fresas', p: 4000, caja: 'Berries, chocolate blanco y fresas', activo: false, grupo: 'Enteros (por encargo)' }
+        { id: 'cheesecake-clasico-entero', n: 'Clásico', p: 2200, caja: 'Clásico', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-topping-mermelada-entero', n: 'Topping mermelada', p: 2600, caja: 'Topping mermelada', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-keto-entero', n: 'Keto', p: 2800, caja: 'Keto', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-vasco-mermelada-topping-entero', n: 'Vasco mermelada topping', p: 2800, caja: 'Vasco mermelada topping', activo: false, grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-zanahoria-entero', n: 'Zanahoria', p: 3200, caja: 'Zanahoria', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-brownie-entero', n: 'Brownie', p: 3300, caja: 'Brownie', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-apple-crumble-entero', n: 'Apple crumble', p: 3800, caja: 'Apple crumble', activo: false, grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-cookie-cheesecake-entero', n: 'Cookie cheesecake', p: 3800, caja: 'Cookie cheesecake', activo: false, grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-guayaba-crumble-entero', n: 'Guayaba crumble', p: 3800, caja: 'Guayaba crumble', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-brownie-y-glaze-entero', n: 'Brownie y glaze', p: 3900, caja: 'Brownie y glaze', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-coco-entero', n: 'Coco', p: 3900, caja: 'Coco', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-pistacho-entero', n: 'Pistacho', p: 3900, caja: 'Pistacho', grupo: 'Enteros (por encargo)|Con dos días de anticipación.' },
+        { id: 'cheesecake-berries-chocolate-blanco-y-fresas-entero', n: 'Berries, chocolate blanco y fresas', p: 4000, caja: 'Berries, chocolate blanco y fresas', activo: false, grupo: 'Enteros (por encargo)|Con dos días de anticipación.' }
       ]
     }
   ]

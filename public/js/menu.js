@@ -164,7 +164,7 @@
   function pintar() {
     var q = norm(buscar.value.trim()), html = '', n = 0;
     MENU.forEach(function (c) {
-      var items = c.items.filter(function (it) { return !q || norm([it.n, it.d, c.nombre, it.grupo].filter(Boolean).join(' ')).indexOf(q) !== -1; });
+      var items = c.items.filter(function (it) { return !q || norm([it.n, it.d, c.nombre, (it.grupo || '').replace('|', ' ')].filter(Boolean).join(' ')).indexOf(q) !== -1; });
       if (!items.length) return;
       n += items.length;
       var cuerpo = '', grupo, abierta = false;
@@ -172,7 +172,7 @@
         var g = it.grupo || '';
         if (!abierta || g !== grupo) {
           if (abierta) cuerpo += '</ul>';
-          if (g) cuerpo += '<h3 class="grupo">' + esc(g) + '</h3>';
+          if (g) { var gp = g.split('|'); cuerpo += '<h3 class="grupo">' + esc(gp[0]) + '</h3>' + (gp[1] ? '<p class="grupo-nota">' + esc(gp[1]) + '</p>' : ''); }
           cuerpo += '<ul class="items">'; abierta = true; grupo = g;
         }
         cuerpo += itemHTML(it, g ? 'h4' : 'h3', q);
@@ -180,12 +180,13 @@
       cuerpo += '</ul>';
       var foto = q ? '' : fotoHTML(c.foto);
       html += '<section class="cat' + (foto ? ' con-foto' : '') + '" id="cat-' + c.id + '" aria-labelledby="t-' + c.id + '">' + foto +
-        '<div class="cat-lista"><div class="cat-cab"><h2 id="t-' + c.id + '">' + esc(c.nombre) + '</h2></div>' +
+        '<div class="cat-lista"><div class="cat-cab"><h2 id="t-' + c.id + '"><span>' + esc(c.nombre) + '</span></h2></div>' +
         (c.nota ? '<p class="cat-nota">' + esc(c.nota) + '</p>' : '') + cuerpo + extrasHTML(items) + '</div></section>';
     });
     carta.innerHTML = html || '<div class="vacio"><p>No encontramos «' + esc(buscar.value.trim()) + '».</p><p>Prueba con otra palabra o con una de estas:</p><div class="sug-vacio">' + sugerenciasHTML() + '</div></div>';
     $('#resultado').textContent = q ? (n ? n + (n === 1 ? ' producto' : ' productos') : 'Sin resultados') : '';
     cats.querySelectorAll('a').forEach(function (a) { a.parentNode.hidden = !document.getElementById(a.hash.slice(1)); });
+    sincronizarMarca();
     vigilar();
     animar(!!q);
   }
@@ -205,13 +206,74 @@
     }
     var imgs = carta.querySelectorAll('.cat-foto img');
     for (i = 0; i < imgs.length; i++) if (imgs[i].complete && imgs[i].naturalWidth) imgs[i].classList.add('cargada');
+    revelarProductos(yaVisibles);
   }
+
+  /* ---------- Productos: aparecen escalonados al entrar en pantalla ---------- */
+  var obsProd = null;
+  function revelarProductos(yaVisibles) {
+    if (obsProd) obsProd.disconnect();
+    var els = carta.querySelectorAll('.item, .grupo, .grupo-nota, .cat-nota, .extras-lista'), i;
+    if (yaVisibles || reducido.matches || !('IntersectionObserver' in window)) {
+      for (i = 0; i < els.length; i++) els[i].classList.add('en');
+      return;
+    }
+    obsProd = new IntersectionObserver(function (es) {
+      var nuevos = [];
+      for (var k = 0; k < es.length; k++) if (es[k].isIntersecting) nuevos.push(es[k].target);
+      nuevos.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+      for (k = 0; k < nuevos.length; k++) {
+        nuevos[k].style.setProperty('--d', Math.min(k, 8) * 55 + 'ms');
+        nuevos[k].classList.add('en');
+        obsProd.unobserve(nuevos[k]);
+      }
+    }, { rootMargin: '0px 0px -4% 0px' });
+    for (i = 0; i < els.length; i++) obsProd.observe(els[i]);
+  }
+
+  /* ---------- «MENÚ» letra por letra (el lector de pantalla lee la palabra entera) ---------- */
+  (function () {
+    var t = $('.portada-titulo'); if (!t || t.querySelector('.letra')) return;
+    var txt = t.textContent.trim();
+    t.innerHTML = '<span class="sr-only">' + esc(txt) + '</span><span aria-hidden="true">' +
+      Array.from(txt).map(function (ch, i) { return '<span class="letra" style="--i:' + i + '">' + esc(ch) + '</span>'; }).join('') + '</span>';
+    t.classList.add('partida');
+  })();
   carta.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') e.target.classList.add('cargada'); }, true);
   // si una foto no carga, se quita su espacio en vez de dejar un hueco
   carta.addEventListener('error', function (e) { var f = e.target.tagName === 'IMG' && e.target.closest('.cat-foto'); if (f) { f.parentNode.classList.remove('con-foto'); f.remove(); } }, true);
   document.documentElement.classList.add('anima');
   function pintarCats() {
-    cats.innerHTML = MENU.map(function (c) { return '<li><a href="#cat-' + c.id + '">' + esc(c.nombre) + '</a></li>'; }).join('');
+    cats.innerHTML = MENU.map(function (c, i) { return '<li style="--i:' + i + '"><a href="#cat-' + c.id + '">' + esc(c.nombre) + '</a></li>'; }).join('');
+    // copia sin enlaces, debajo del dedo pero sin recibirlo: muestra la categoría marcada y se recorta para seguirla
+    var vieja = cats.parentNode.querySelector('.cats-marca'); if (vieja) vieja.remove();
+    var m = document.createElement('ul');
+    m.className = 'cats-marca'; m.setAttribute('aria-hidden', 'true');
+    m.innerHTML = MENU.map(function (c) { return '<li><span>' + esc(c.nombre) + '</span></li>'; }).join('');
+    cats.parentNode.appendChild(m);
+    cats.parentNode.classList.add('con-marca');
+    if (window.ResizeObserver) new ResizeObserver(function () { moverMarca(true); }).observe(cats);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moverMarca(true); });
+  }
+  function sincronizarMarca() {
+    var m = cats.parentNode.querySelector('.cats-marca'); if (!m) return;
+    var ls = cats.children, ms = m.children;
+    for (var i = 0; i < ls.length && i < ms.length; i++) ms[i].hidden = ls[i].hidden;
+    moverMarca(true);
+  }
+  // recorta la copia oscura al tamaño de la pastilla marcada; con «sinAnimar», salta sin deslizarse (al cambiar el tamaño)
+  function moverMarca(sinAnimar) {
+    var m = cats.parentNode.querySelector('.cats-marca'); if (!m) return;
+    // se mide la pastilla gemela de la copia (misma posición y tamaño, pero quieta: las de verdad entran animadas)
+    var a = cats.querySelector('a[aria-current]'), i = a ? Array.prototype.indexOf.call(cats.children, a.parentNode) : -1;
+    var g = i > -1 && m.children[i] ? m.children[i].firstChild : null;
+    var clip = 'inset(0 100% 0 0 round 999px)';
+    if (g && g.offsetWidth) {
+      var l = g.offsetLeft, t = g.offsetTop;
+      clip = 'inset(' + t + 'px ' + (m.offsetWidth - l - g.offsetWidth) + 'px ' + (m.offsetHeight - t - g.offsetHeight) + 'px ' + l + 'px round 999px)';
+    }
+    if (sinAnimar) { m.style.transition = 'none'; m.style.clipPath = clip; void m.offsetWidth; m.style.transition = ''; }
+    else m.style.clipPath = clip;
   }
   // Actualiza solo los controles (+ o − n +) de las filas de esos productos
   function refrescar(ids) {
@@ -229,10 +291,11 @@
     cats.querySelectorAll('a').forEach(function (a) {
       if (a.hash === '#' + id) {
         a.setAttribute('aria-current', 'true');
-        var nav = cats.parentNode;
-        nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: suave() });
+        var nav = cats.parentNode, rn = nav.getBoundingClientRect(), ra = a.getBoundingClientRect();
+        nav.scrollTo({ left: nav.scrollLeft + ra.left - rn.left - (nav.clientWidth - ra.width) / 2, behavior: suave() });
       } else a.removeAttribute('aria-current');
     });
+    moverMarca();
   }
   // Al tocar una categoría, la marca se queda en ella hasta que termina el desplazamiento
   var bloqueo = 0, soltar = null;
@@ -338,6 +401,35 @@
     vibrar();
     avisar(T.aviso + (l.q > 1 ? l.q + ' × ' : '') + it.n, antes, it.id);
   }
+  // Respuesta al agregar desde la fila: el número salta y un punto caramelo vuela hasta la barra del pedido
+  function celebrar(id, desde) {
+    if (reducido.matches) return;
+    var fila = carta.querySelector('.item[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    var num = fila && fila.querySelector('.paso output, .insignia');
+    if (num) { num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); }
+    var bar = $('#barra-pedido'), dest = $('#bp-cant');
+    if (!bar || bar.hidden || !dest || !desde || !document.body.animate) return;
+    if (bar.getAnimations && bar.getAnimations().some(function (an) { return an.playState === 'running'; })) return;   // recién aparece: ya es la respuesta
+    dest.classList.remove('salta');   // el número salta cuando llega el punto, no antes
+    var r = dest.getBoundingClientRect();
+    var x0 = desde.left + desde.width / 2, y0 = desde.top + desde.height / 2, x1 = r.left + r.width / 2, y1 = r.top + r.height / 2;
+    var ex = document.createElement('div'), punto = document.createElement('div');
+    ex.className = 'vuela'; punto.className = 'vuela-punto';
+    ex.style.transform = 'translateX(' + x0 + 'px)'; punto.style.transform = 'translateY(' + y0 + 'px)';
+    ex.appendChild(punto); document.body.appendChild(ex);
+    var dur = 620;
+    // x y y por separado (x parejo, y que cae): sale una curva, como si se lanzara
+    ex.animate([{ transform: 'translateX(' + x0 + 'px)' }, { transform: 'translateX(' + x1 + 'px)' }], { duration: dur, easing: 'cubic-bezier(.3, 0, .7, 1)', fill: 'forwards' });
+    var arriba = Math.min(y0, y1) - 70;
+    punto.animate([
+      { transform: 'translateY(' + y0 + 'px) scale(1)' },
+      { transform: 'translateY(' + arriba + 'px) scale(1.15)', offset: .35, easing: 'cubic-bezier(.4, 0, 1, 1)' },
+      { transform: 'translateY(' + y1 + 'px) scale(.45)', opacity: .7 }
+    ], { duration: dur, easing: 'cubic-bezier(0, .55, .45, 1)', fill: 'forwards' }).onfinish = function () {
+      ex.remove();
+      dest.classList.remove('salta'); void dest.offsetWidth; dest.classList.add('salta');
+    };
+  }
   function quitarUno(id) {
     // quita de la última línea de ese producto
     for (var i = pedido.length - 1; i >= 0; i--) if (pedido[i].id === id) { pedido[i].q--; if (pedido[i].q < 1) pedido.splice(i, 1); break; }
@@ -418,7 +510,7 @@
     var it = PROD[b.dataset.id]; if (!it) return;
     var acc = b.dataset.accion;
     if (acc === 'ficha') abrirFicha(it);
-    else if (acc === 'mas') { if (conOpciones(it)) abrirFicha(it); else agregar(it, null, []); }
+    else if (acc === 'mas') { if (conOpciones(it)) abrirFicha(it); else { var desde = b.getBoundingClientRect(); agregar(it, null, []); celebrar(it.id, desde); } }
     else if (acc === 'menos') quitarUno(it.id);
     // tras cambiar la fila, el foco sigue en el mismo control
     if (acc !== 'ficha') {
