@@ -19,7 +19,7 @@ window.FECAFE_CONFIG = {
   listaEnMesa: true,
 
   /* Búsquedas rápidas que aparecen al tocar el buscador. */
-  sugerencias: ['Latte', 'Frappé', 'Croissant', 'Cheesecake', 'Smoothie', 'Keto'],
+  sugerencias: ['Latte', 'Frappé', 'Wrap', 'Galletas', 'Smoothie', 'Keto'],
 
   /* Número que recibe los pedidos (código de país + número, sin + ni guiones). */
   whatsapp: '18092423614',
