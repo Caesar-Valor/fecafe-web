@@ -124,7 +124,7 @@ window.FECAFE_MENU = {
       items: [
         { id: 'smoothie-lechoza', n: 'Lechoza', caja: 'Lechoza', bases: [{ n: 'Base de agua', p: 220, caja: 'Lechoza' }, { n: 'Base de leche', p: 285, caja: 'Lechoza (leche)' }] },
         { id: 'smoothie-pina', n: 'Piña', p: 220, caja: 'Piña' },
-        { id: 'smoothie-jugo-de-naranja', n: 'Jugo de naranja', p: 230, caja: 'Jugo de naranja' },
+        { id: 'smoothie-jugo-de-naranja', n: 'Jugo de naranja', p: 230, caja: 'Jugo de naranja', activo: false },
         { id: 'smoothie-mango', n: 'Mango', caja: 'Mango', bases: [{ n: 'Base de agua', p: 230, caja: 'Mango' }, { n: 'Base de leche', p: 285, caja: 'Mango (leche)' }], temporada: true },
         { id: 'smoothie-pina-menta', n: 'Piña menta', p: 230, caja: 'Piña menta' },
         { id: 'smoothie-fresa', n: 'Fresa', caja: 'Fresa', bases: [{ n: 'Base de agua', p: 245, caja: 'Fresa (agua)' }, { n: 'Base de leche', p: 285, caja: 'Fresa (leche)' }] },
@@ -134,7 +134,7 @@ window.FECAFE_MENU = {
         { id: 'smoothie-fresa-banana', n: 'Fresa banana', p: 265, caja: 'Fresa banana' },
         { id: 'smoothie-fresa-limon-o-chinola', n: 'Fresa limón o chinola', p: 265, caja: 'Fresa limón o chinola' },
         { id: 'smoothie-limonada', n: 'Limonada', p: 265, caja: 'Limonada' },
-        { id: 'smoothie-2-frutas-de-temporada', n: 'Smoothie 2 frutas de temporada', p: 265, caja: 'Smoothie 2 frutas de temporada' },
+        { id: 'smoothie-2-frutas-de-temporada', n: 'Smoothie 2 frutas de temporada', p: 265, caja: 'Smoothie 2 frutas de temporada', activo: false },
         { id: 'smoothie-limon-menta', n: 'Limón menta', p: 275, caja: 'Limón menta' },
         { id: 'smoothie-mangola', n: 'Mangola', p: 275, caja: 'Mangola', temporada: true },
         { id: 'smoothie-morisonando', n: 'Morisoñando', p: 295, caja: 'Morisoñando' }
@@ -152,7 +152,7 @@ window.FECAFE_MENU = {
         { id: 'jugo-sin-azucar', n: 'Jugo sin azúcar', p: 160, caja: 'Jugo sin azúcar', activo: false },
         { id: 'ice-ice', n: 'Ice Ice', p: 165, caja: 'Ice Ice' },
         { id: 'soda-italiana', n: 'Soda italiana', p: 190, caja: 'Soda italiana' },
-        { id: 'agua-perrier', n: 'Agua Perrier', p: 195, caja: 'Agua Perrier', activo: false }
+        { id: 'agua-perrier', n: 'Agua Perrier', p: 195, caja: 'Agua Perrier', activo: true }
       ]
     },
     {
@@ -162,7 +162,7 @@ window.FECAFE_MENU = {
       items: [
         { id: 'english-muffin-dominicano', n: 'English muffin dominicano', p: 365, caja: 'English muffin dominicano', d: 'English muffin, queso frito, salami artesanal y huevo.', bandera: 'do' },
         { id: 'english-muffin-americano', n: 'English muffin americano', p: 395, caja: 'English muffin americano', d: 'English muffin, sausage de cerdo, queso americano, bacon y huevo.', bandera: 'us' },
-        { id: 'sandwich-sweet-sour', n: 'Sandwich sweet sour', p: 450, caja: 'Sandwich sweet sour' },
+        { id: 'sandwich-sweet-sour', n: 'Sandwich sweet sour', p: 450, caja: 'Sandwich sweet sour', activo: false },
         { id: 'tostada-francesa', n: 'Tostada francesa', p: 450, caja: 'Tostada francesa', activo: false }
       ]
     },
@@ -201,24 +201,24 @@ window.FECAFE_MENU = {
       foto: { src: 'img/menu-sandwich.webp', alt: 'Sandwich cortado por la mitad con pollo, queso, lechuga y tomate', pos: '50% 50%' },
       items: [
         { id: 'pan-mantequilla-tostado', n: 'Pan, mantequilla, tostado', p: 190, caja: 'Pan, mantequilla, tostado' },
-        { id: 'huevo-en-focaccia', n: 'Huevo en focaccia', p: 245, caja: 'Huevo en focaccia' },
+        { id: 'huevo-en-focaccia', n: 'Huevo en focaccia', p: 245, caja: 'Huevo en focaccia', activo: false },
         { id: 'tostada', n: 'Tostada', p: 320, caja: 'Tostada' },
-        { id: 'queso-huevo-y-tomate-en-focaccia', n: 'Queso, huevo y tomate en focaccia', p: 340, caja: 'Queso, huevo y tomate en focaccia' },
-        { id: 'croissant-huevo-jamon-y-queso', n: 'Croissant, huevo, jamón y queso', p: 365, caja: 'Croissant, huevo, jamón y queso' },
-        { id: 'sandwich-queso-pimiento-tomate-y-lechuga-en-focaccia', n: 'Sandwich queso, pimiento, tomate y lechuga en focaccia', p: 395, caja: 'Sandwich queso, pimiento, tomate y lechuga en focaccia' },
+        { id: 'queso-huevo-y-tomate-en-focaccia', n: 'Queso, huevo y tomate en focaccia', p: 340, caja: 'Queso, huevo y tomate en focaccia', activo: false },
+        { id: 'croissant-huevo-jamon-y-queso', n: 'Croissant, huevo, jamón y queso', p: 365, caja: 'Croissant, huevo, jamón y queso', activo: false },
+        { id: 'sandwich-queso-pimiento-tomate-y-lechuga-en-focaccia', n: 'Sandwich queso, pimiento, tomate y lechuga en focaccia', p: 395, caja: 'Sandwich queso, pimiento, tomate y lechuga en focaccia', activo: false },
         { id: '3-quesos', n: '3 quesos', p: 430, caja: '3 quesos' },
         { id: 'jamon-y-queso-al-pesto', n: 'Jamón y queso al pesto', p: 450, caja: 'Jamón y queso al pesto' },
-        { id: 'capresso', n: 'Capresso', p: 470, caja: 'Capresso' },
+        { id: 'capresso', n: 'Capresso', p: 470, caja: 'Capresso', activo: false },
         { id: 'cubano', n: 'Cubano twist de pollo', p: 480, caja: 'Cubano', d: 'Queso danés, pollo, pepinillos, cebolla y aderezo cubano.' },
-        { id: 'sandwich-en-pan-artesanal', n: 'Sandwich en pan artesanal', p: 480, caja: 'Sandwich en pan artesanal' },
+        { id: 'sandwich-en-pan-artesanal', n: 'Sandwich en pan artesanal', p: 480, caja: 'Sandwich en pan artesanal', activo: false },
         { id: 'hole-in-one', n: 'Hole in one', p: 485, caja: 'Hole in one' },
         { id: 'pollo-y-queso', n: 'Pollo y queso', p: 495, caja: 'Pollo y queso' },
         { id: 'chicken-honey-mustard', n: 'Chicken honey mustard', p: 500, caja: 'Chicken honey mustard', d: 'Queso danés, pollo a la plancha, pimiento morrón, tomate, lechuga y aderezo honey mustard.' },
         { id: 'fecafe', n: 'Fecafe', p: 515, caja: 'Fecafe', d: 'Queso danés, jamón de pavo ahumado, salami genoa, lechuga, tomate y pesto.' },
         { id: 'blt-house', n: 'BLT House', p: 525, caja: 'BLT House', d: 'Queso cheddar, bacon, jamón de pavo ahumado, cebolla y aderezo BLT.' },
         { id: 'friends', n: 'Friends', p: 540, caja: 'Friends', d: 'Pollo en pasta, mozzarella, pimiento morrón, salami genoa, jamón de pavo ahumado, lechuga, tomate y pesto.' },
-        { id: 'italiano-en-focaccia', n: 'Italiano en focaccia', p: 550, caja: 'Italiano en focaccia' },
-        { id: 'rustic-pastrami-melt', n: 'Rustic pastrami melt', p: 595, caja: 'Rustic pastrami melt' },
+        { id: 'italiano-en-focaccia', n: 'Italiano en focaccia', p: 550, caja: 'Italiano en focaccia', activo: false },
+        { id: 'rustic-pastrami-melt', n: 'Rustic pastrami melt', p: 595, caja: 'Rustic pastrami melt', activo: false },
         { id: 'crema-de-tomate-grilled-cheese', n: 'Crema de tomate / grilled cheese', p: 620, caja: 'Crema de tomate / grilled cheese' }
       ]
     },
@@ -231,7 +231,7 @@ window.FECAFE_MENU = {
         { id: 'ensalada-cesar', n: 'Ensalada César', p: 425, caja: 'Ensalada César', d: 'Lechuga, crotones, parmesano, pechuga a la plancha y aderezo César.' },
         { id: 'wrap-cesar', n: 'Wrap César', p: 450, caja: 'Wrap César' },
         { id: 'ensalada-green-chicken', n: 'Ensalada green chicken', p: 475, caja: 'Ensalada green chicken', d: 'Lechuga, tomate, nuez, duraznos, vinagre balsámico, pesto y pollo a la plancha.' },
-        { id: 'fresh-chicken-wrap-boreal', n: 'Fresh chicken wrap boreal', p: 475, caja: 'Fresh chicken wrap boreal' },
+        { id: 'fresh-chicken-wrap-boreal', n: 'Fresh chicken wrap boreal', p: 475, caja: 'Fresh chicken wrap boreal', activo: false },
         { id: 'ensalada-margarita', n: 'Ensalada Margarita', p: 490, caja: 'Ensalada Margarita', d: 'Lechuga, tomate, mozzarella, jamón de pechuga de pavo, vinagre balsámico, pechuga a la plancha y pesto.' },
         { id: 'wrap-margarita', n: 'Wrap Margarita', p: 495, caja: 'Wrap Margarita', d: 'Tortilla de harina, lechuga, tomate, mozzarella, jamón de pechuga de pavo, pollo a la plancha, balsámico y pesto.' },
         { id: 'wrap-chicken-honey-mustard', n: 'Wrap chicken honey mustard', p: 495, caja: 'Wrap chicken honey mustard', d: 'Tortilla de harina, lechuga, tomate, queso danés, cebolla, pimiento morrón, pollo a la plancha y aderezo honey mustard.' },
@@ -247,7 +247,7 @@ window.FECAFE_MENU = {
         { id: 'fajitas-pollo', n: 'Fajitas pollo', p: 420, caja: 'Fajitas pollo' },
         { id: 'fajitas-mixtas', n: 'Fajitas mixtas', p: 425, caja: 'Fajitas mixtas', d: 'Tres tortillas de harina con pollo en pasta, queso danés y pimiento morrón.' },
         { id: 'fajitas-plancha', n: 'Fajitas … plancha', p: 450, caja: 'Fajitas … plancha', activo: false },
-        { id: 'fajitas-p-y-queso', n: 'Fajitas p… y queso', p: null, caja: 'Fajitas p… y queso', activo: false }
+        { id: 'fajitas-p-y-queso', n: 'Fajitas pollo y queso', p: 425, caja: 'Fajitas p… y queso', activo: true }
       ]
     },
     {
