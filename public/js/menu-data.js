@@ -69,7 +69,7 @@ window.FECAFE_MENU = {
         { id: 'cafe-ole', n: 'Café olé', p: 140, caja: 'Café olé', extras: 'cafe' },
         { id: 'cortadito', n: 'Cortadito', p: 140, caja: 'Cortadito', extras: 'cafe' },
         { id: 'bombon-cafe', n: 'Bombón café', p: 145, caja: 'Bombón café', extras: 'cafe' },
-        { id: 'gaviao-navidad', n: 'Gaviao Navidad', p: 150, caja: 'Gaviao Navidad', extras: 'cafe' },
+        { id: 'gaviao-navidad', n: 'Gaviao Navidad', p: 150, caja: 'Gaviao Navidad', activo: false, extras: 'cafe' },
         { id: 'cappuccino', n: 'Cappuccino', p: 170, caja: 'Capuccino', extras: 'cafe' },
         { id: 'cappuccino-americano', n: 'Cappuccino americano', p: 190, caja: 'Capuccino americano', extras: 'cafe' },
         { id: 'latte', n: 'Latte', p: 195, caja: 'Latte', extras: 'cafe' },
@@ -247,7 +247,7 @@ window.FECAFE_MENU = {
         { id: 'fajitas-pollo', n: 'Fajitas pollo', p: 420, caja: 'Fajitas pollo' },
         { id: 'fajitas-mixtas', n: 'Fajitas mixtas', p: 425, caja: 'Fajitas mixtas', d: 'Tres tortillas de harina con pollo en pasta, queso danés y pimiento morrón.' },
         { id: 'fajitas-plancha', n: 'Fajitas … plancha', p: 450, caja: 'Fajitas … plancha', activo: false },
-        { id: 'fajitas-p-y-queso', n: 'Fajitas pollo y queso', p: 425, caja: 'Fajitas p… y queso', activo: true }
+        { id: 'fajitas-p-y-queso', n: 'Fajitas pollo y queso', p: 425, caja: 'Fajitas p… y queso', activo: true, d: 'Tres tortillas de harina con pollo en pasta y queso.' }
       ]
     },
     {
