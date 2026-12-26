@@ -26,7 +26,7 @@ window.FECAFE_CONFIG = {
 
   /* Dirección de la carta publicada desde el panel de precios (…/v1/carta/fecafe).
      Vacío = se usa js/menu-data.js. Si la API falla: la última carta buena guardada en el teléfono y, si no hay, js/menu-data.js. */
-  api: '',
+  api: 'https://carta-publica.noir-worker.workers.dev/v1/carta/fecafe',
 
   /* 0 = domingo. [apertura, cierre] en formato 24 h. Lo usan la carta (abierto/cerrado) y nosotros.html (horario). */
   horario: [null, [9, 16], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21]]
