@@ -65,8 +65,10 @@ python -m http.server 8000
 
 | Qué | Dónde |
 | --- | --- |
-| Precios, productos, extras y adicionales | `public/js/menu-data.js` |
-| Ocultar un producto sin borrarlo | `public/js/menu-data.js`: `activo: false` en ese producto |
+| Precios, «agotado» y ocultar o mostrar | El panel de precios, cuando `api` está puesta en `public/js/config.js`. Mientras esté vacía, `public/js/menu-data.js` |
+| Productos nuevos, nombres, descripciones, extras y adicionales | `public/js/menu-data.js` |
+| Ocultar un producto sin borrarlo (sin el panel) | `public/js/menu-data.js`: `activo: false` en ese producto |
+| Marcar un producto agotado (sin el panel) | `public/js/menu-data.js`: `agotado: true` en ese producto |
 | Nota de precios al pie de la carta | `public/js/config.js`, `notaPrecios` |
 | Productos sin precio («Precio por confirmar» u ocultar el precio) | `public/js/config.js`, `sinPrecio` y `textoSinPrecio` |
 | Número de WhatsApp de pedidos | `public/js/config.js`, `whatsapp` |
@@ -85,7 +87,17 @@ python -m http.server 8000
 - `extras: 'cafe'` apunta a la lista `extras.cafe` (leches, syrup, espresso adicional, crema batida): se suman al precio.
 - `grupo` pone un subtítulo dentro de la categoría («Personales», «Enteros (por encargo)»).
 - `adicionales` son los demás adicionales de la caja: todavía no se muestran.
-- Más adelante la carta leerá los datos de `GET /api/menu` (en `public/js/config.js`, `api`). La API debe devolver la misma forma que `window.FECAFE_MENU`; si falla, se usa `public/js/menu-data.js`.
+- `agotado: true` = se ve con la etiqueta «Agotado» y no se puede agregar; si estaba en un pedido guardado, se quita.
+
+### De dónde salen los datos
+
+La carta busca los datos en este orden:
+
+1. **El panel de precios**: la dirección que esté en `api` (`public/js/config.js`). Devuelve la misma forma que `window.FECAFE_MENU`, sin lo oculto.
+2. **La última carta buena**, guardada en el teléfono (`localStorage`, `fecafe-carta-v1`). Así, si el panel falla, no reaparecen precios viejos.
+3. **`public/js/menu-data.js`**, el respaldo.
+
+Con `api` vacía se usa directamente `public/js/menu-data.js`. Para ponerlo al día con lo publicado en el panel (antes de generar el video de la TV, por ejemplo), en el proyecto `panel-catalogo`: `npm run exportar -- fecafe --carta <carpeta de este repositorio>`.
 
 ## Publicación en Cloudflare Pages
 

@@ -1,5 +1,5 @@
 /* Fec@fe: la carta (lo que abre el QR de las mesas).
-   Datos: config.api (más adelante GET /api/menu) y, si no hay o falla, window.FECAFE_MENU de js/menu-data.js.
+   Datos: config.api (el panel de precios); si falla, la última carta buena guardada y, si no hay, window.FECAFE_MENU de js/menu-data.js.
    Tres modos (ver config.js):
      pedido  web normal: se arma el pedido y se envía por WhatsApp
      lista   en la mesa (?mesa o ?mesa=N): «Mi lista» para mostrársela al mesero, no se envía
@@ -30,17 +30,27 @@
     ? { barra: 'Ver mi lista', titulo: 'Mi lista', agregar: 'Añadir a mi lista', agregado: 'en tu lista', aviso: 'En tu lista: ' }
     : { barra: 'Ver mi pedido', titulo: 'Tu pedido', agregar: 'Agregar', agregado: 'en tu pedido', aviso: 'Agregado: ' };
 
-  /* ---------- Datos: API -> js/menu-data.js ---------- */
+  /* ---------- Datos: API -> última carta buena guardada -> js/menu-data.js ---------- */
+  var CLAVE_CARTA = 'fecafe-carta-v1';
   function valido(m) { var c = Array.isArray(m) ? m : m && m.categorias; return Array.isArray(c) && c.length ? m : null; }
   function obtenerMenu() {
     var respaldo = function () { return window.FECAFE_MENU || { categorias: [] }; };
-    if (!CFG.api || !window.fetch) return Promise.resolve(respaldo());
+    // la copia guardada va antes que menu-data.js: así, si la API falla, no reaparecen precios viejos
+    var guardada = function () {
+      try { return valido(JSON.parse(localStorage.getItem(CLAVE_CARTA))) || respaldo(); } catch (e) { return respaldo(); }
+    };
+    if (!CFG.api) return Promise.resolve(respaldo());
+    if (!window.fetch) return Promise.resolve(guardada());
     var ctl = window.AbortController ? new AbortController() : null;
     if (ctl) setTimeout(function () { ctl.abort(); }, 6000);
     return fetch(CFG.api, { signal: ctl && ctl.signal, headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw r; return r.json(); })
-      .then(function (j) { if (!valido(j)) throw j; return j; })
-      .catch(respaldo);
+      .then(function (j) {
+        if (!valido(j)) throw j;
+        try { localStorage.setItem(CLAVE_CARTA, JSON.stringify(j)); } catch (e) { /* sin espacio */ }
+        return j;
+      })
+      .catch(guardada);
   }
 
   /* ---------- Precio (la regla, en un solo lugar) ---------- */
@@ -60,7 +70,7 @@
     var t = precioTexto(it, true);
     return t ? '<span class="precio' + (precioDe(it) ? '' : ' sin') + '">' + (precioDe(it) ? t : esc(t)) + '</span>' : '';
   }
-  var agregable = function (it) { return conPedido && !!precioDe(it); };
+  var agregable = function (it) { return conPedido && !it.agotado && !!precioDe(it); };
   var conOpciones = function (it) { return !!((it.bases && it.bases.length) || it.extras.length); };
 
   /* ---------- Abierto o cerrado, y el horario al tocarlo ---------- */
@@ -149,6 +159,7 @@
       '<' + h + ' class="item-n"><button type="button" class="ver" data-accion="ficha" data-id="' + esc(it.id) + '">' + (BANDERA[it.bandera] || '') + resaltar(it.n, q) + '</button></' + h + '>' +
       (it.d ? '<p class="desc">' + resaltar(it.d, q) + '</p>' : '') + bases +
       (it.temporada ? '<span class="etiqueta">Fruta de temporada</span>' : '') +
+      (it.agotado ? '<span class="etiqueta">Agotado</span>' : '') +
       '</div>' + precioHTML(it) + '<div class="control">' + controlHTML(it) + '</div></li>';
   }
   // Los extras de la categoría a la vista (también en la mesa)
@@ -476,7 +487,8 @@
     actual._b = bases;
     $('#fi-pie').hidden = !puede;
     var aviso = '';
-    if (!puede && precioDe(it) && enMesa) aviso = CFG.textoMesa || '';
+    if (it.agotado) aviso = 'Agotado por el momento.';
+    else if (!puede && precioDe(it) && enMesa) aviso = CFG.textoMesa || '';
     else if (!precioDe(it)) aviso = 'Pregunta el precio a nuestro equipo.';
     $('#fi-mesa').textContent = aviso; $('#fi-mesa').hidden = !aviso;
     precioFicha();

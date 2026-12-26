@@ -24,7 +24,8 @@ window.FECAFE_CONFIG = {
   /* Número que recibe los pedidos (código de país + número, sin + ni guiones). */
   whatsapp: '18092423614',
 
-  /* Más adelante: '/api/menu'. Vacío = se usa js/menu-data.js; si la API falla, también. */
+  /* Dirección de la carta publicada desde el panel de precios (…/v1/carta/fecafe).
+     Vacío = se usa js/menu-data.js. Si la API falla: la última carta buena guardada en el teléfono y, si no hay, js/menu-data.js. */
   api: '',
 
   /* 0 = domingo. [apertura, cierre] en formato 24 h. Lo usan la carta (abierto/cerrado) y nosotros.html (horario). */
